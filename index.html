@@ -1,1019 +1,876 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101c2c">
-<title>مساري | منصة استعداد الصف الثاني عشر</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap');
-:root{--bg:#f4f6f9;--surface:#fff;--surface2:#f8fafc;--ink:#182436;--muted:#788496;--line:#e7ebf1;--nav:#101c2c;--nav2:#17283d;--accent:#438b78;--accent2:#dff1eb;--gold:#d8a84e;--red:#d96b6b;--blue:#668bd5;--shadow:0 12px 35px rgba(26,42,63,.07);--radius:19px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
-.sidebar{background:linear-gradient(165deg,var(--nav),#14263a 75%,#1c3548);color:#eaf0f6;padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:10}
-.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 28px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#6bb39e,#327967);display:grid;place-items:center;font-size:22px;color:white;box-shadow:0 8px 20px #0a141f}.brand strong{display:block;font:700 19px 'Readex Pro';letter-spacing:.2px}.brand small{color:#9eafbf;font-size:11px}
-.nav-label{font-size:11px;color:#7e91a5;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;text-align:right;width:100%;background:transparent;color:#b7c4d0;padding:12px 13px;border-radius:12px;transition:.25s}.nav button:hover,.nav button.active{background:#ffffff14;color:white}.nav button.active{box-shadow:inset -3px 0 #76bba4}.nav .ico{width:22px;text-align:center;font-size:17px}.side-bottom{margin-top:auto}.profile-mini{background:#ffffff0d;border:1px solid #ffffff12;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:12px;background:#dcefe8;color:#246553;display:grid;place-items:center;font-weight:700}.profile-mini b{display:block;font-size:13px}.profile-mini small{color:#9fb0c0;font-size:11px}
-main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.topbar h1{font:700 clamp(22px,2.5vw,30px) 'Readex Pro';margin:0}.top-actions{display:flex;align-items:center;gap:10px}.date-pill,.save-state{background:white;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:12px;color:var(--muted)}.save-state{display:flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#50a88c;display:inline-block}.mobile-menu{display:none;background:white;border:1px solid var(--line);padding:10px;border-radius:12px}
-.page{display:none;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.exam-hero{background:linear-gradient(120deg,#f0f7f4,#f8fbfa);border:1px solid #dcebe5;border-radius:18px;padding:18px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}.exam-hero h2{font:600 16px 'Readex Pro';margin:0 0 6px}.exam-hero .count{font:700 28px 'Readex Pro';color:#347c68}.exam-tools{display:flex;gap:8px;flex-wrap:wrap}.exam-list{display:grid;gap:10px}.exam-item{display:grid;grid-template-columns:minmax(155px,1.1fr) minmax(150px,1fr) minmax(135px,.85fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.exam-item input,.exam-item select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);min-width:0;font:inherit;font-size:13px}.exam-item label{font-size:12px}.exam-subject label{display:flex;align-items:center;gap:6px}.exam-subject input[type=checkbox],.exam-item input[type=checkbox]{width:auto;accent-color:var(--accent)}.exam-field{display:grid;gap:5px}.exam-field>label{font-size:11px;color:var(--muted);font-weight:600}.exam-date-tools{display:flex;gap:6px;align-items:center}.exam-date-tools select{font-size:11px;padding:8px}.exam-days{font-size:11px;color:var(--accent);font-weight:700}.exam-hide{white-space:nowrap;display:flex;align-items:center;gap:5px}.exam-help{font-size:11px;color:var(--muted);margin-top:4px}.plan-list{display:grid;gap:9px}.plan-day{border:1px solid var(--line);border-radius:12px;padding:12px}.plan-day h4{margin:0 0 9px;font-size:12px}.plan-task{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #eff1f4;font-size:11px}.plan-task button{white-space:nowrap;padding:7px 10px;font-size:10px}.exam-muted{opacity:.55}.file-hint{font-size:11px;color:var(--muted);line-height:1.7}@media(max-width:650px){.exam-hero{align-items:flex-start;flex-direction:column}.exam-item{grid-template-columns:1fr 1fr}.exam-item .exam-subject{grid-column:1/-1}.exam-hide{align-self:center}.exam-date-tools{flex-direction:column;align-items:stretch}}
-.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}.stat-card{position:relative;overflow:hidden}.stat-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--tint);left:-28px;top:-34px;opacity:.8}.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:35px;height:35px;border-radius:11px;background:var(--tint);display:grid;place-items:center;font-size:17px}.stat-value{font:700 27px 'Readex Pro';margin:12px 0 3px}.stat-note{font-size:11px;color:var(--muted)}.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{font:600 17px 'Readex Pro';margin:0}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.link-btn{background:transparent;color:var(--accent);font-size:12px;font-weight:700}.subject-list{display:grid;gap:11px}.subject-row{display:grid;grid-template-columns:40px minmax(110px,1fr) minmax(100px,1.1fr) 42px;align-items:center;gap:12px;padding:11px 10px;border:1px solid #eff1f4;border-radius:14px;cursor:pointer;transition:.2s}.subject-row:hover{border-color:#b6d8cc;transform:translateY(-2px)}.subject-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:18px}.subject-row b{font-size:13px}.subject-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.progress-track{height:7px;background:#edf0f4;border-radius:20px;overflow:hidden}.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6cb69c,#39816e);transition:width .6s cubic-bezier(.2,.8,.2,1)}.percent{font:600 12px 'Readex Pro';text-align:left;direction:ltr}.focus-card{background:linear-gradient(145deg,#183047,#244b54);color:#fff;border:0;position:relative;overflow:hidden}.focus-card:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff16;border-radius:50%;left:-80px;bottom:-110px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}.focus-card .section-head p{color:#a9bdc9}.timer-display{font:600 clamp(40px,5vw,55px) 'Readex Pro';direction:ltr;text-align:center;letter-spacing:2px;margin:23px 0 18px}.timer-caption{text-align:center;color:#b7c8d2;font-size:12px}.timer-controls{display:flex;justify-content:center;gap:9px;margin-top:20px}.primary-btn{background:var(--accent);color:white;border-radius:12px;padding:11px 18px;font-weight:600;transition:.2s}.primary-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.ghost-btn{background:#ffffff17;color:white;border:1px solid #ffffff20;border-radius:12px;padding:10px 14px}.focus-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.focus-select select,.field select,.field input{width:100%;background:#ffffff12;color:inherit;border:1px solid #ffffff22;border-radius:10px;padding:10px;outline:none}.focus-select option{color:#182436}.lower-grid{grid-template-columns:1fr 1fr;margin-top:18px}.unit-timeline{display:grid;gap:13px}.timeline-item{display:flex;gap:12px;align-items:flex-start}.timeline-dot{width:10px;height:10px;border-radius:50%;background:#a5b4c4;margin-top:5px;box-shadow:0 0 0 4px #eff3f5}.timeline-item b{font-size:12px}.timeline-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px}
-.subject-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.subject-card{cursor:pointer;transition:.25s}.subject-card:hover{transform:translateY(-4px);border-color:#b9d8ce}.subject-card-top{display:flex;justify-content:space-between;align-items:center}.subject-card h3{font:600 16px 'Readex Pro';margin:14px 0 4px}.subject-card p{font-size:11px;color:var(--muted);margin:0 0 15px}.subject-card-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-width:220px;flex:1;outline:none}.filter{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink)}
-.detail-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}.back-btn{background:white;border:1px solid var(--line);border-radius:11px;padding:9px 13px}.detail-head h2{font:700 21px 'Readex Pro';margin:0}.detail-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.detail-layout{grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr)}.unit-list{display:grid;gap:10px}.unit{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.unit h3{font-size:13px;margin:0 0 4px}.unit small{color:var(--muted);font-size:10px}.unit-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.status-select{border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fff;font-size:11px}.check-btn{background:var(--accent2);color:#327a67;border-radius:9px;padding:8px 10px;font-size:11px}.unit-weight{font:600 12px 'Readex Pro';color:var(--accent);white-space:nowrap}.mini-stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.mini-stat:last-child{border:0}.mini-stat span{color:var(--muted)}
-.grade-grid{grid-template-columns:1fr 1fr}.grade-input{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.grade-input:last-child{border:0}.grade-input label{font-size:12px}.grade-input small{display:block;color:var(--muted);font-size:10px}.grade-input input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center;direction:ltr}.grade-total{background:linear-gradient(135deg,#eaf5f1,#f7faf9);border-radius:14px;padding:17px;margin-top:15px;display:flex;justify-content:space-between;align-items:center}.grade-total strong{font:700 25px 'Readex Pro';color:#347c68}
-.timer-page-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)}.big-timer{font:600 clamp(48px,8vw,76px) 'Readex Pro';direction:ltr;text-align:center;margin:35px 0 8px}.timer-mode{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.mode-btn{padding:8px 13px;background:#f0f3f6;border-radius:10px;color:var(--muted);font-size:12px}.mode-btn.active{background:var(--accent2);color:#317765}.timer-center{text-align:center}.timer-center .timer-caption{color:var(--muted)}.timer-center .timer-controls .ghost-btn{background:#f0f3f6;color:var(--ink);border-color:var(--line)}.timer-center .focus-select select{background:white;color:var(--ink);border-color:var(--line)}
-.resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.resource-card{display:flex;gap:13px;align-items:flex-start}.resource-icon{width:43px;height:43px;flex:none;border-radius:13px;background:#fff1e4;display:grid;place-items:center;font-size:20px}.resource-card h3{font-size:13px;margin:2px 0 5px}.resource-card p{font-size:11px;color:var(--muted);margin:0 0 12px}.resource-card a{color:var(--accent);font-size:11px;text-decoration:none;font-weight:700}.resource-card a:hover{text-decoration:underline}
-.settings-grid{grid-template-columns:1fr 1fr}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{background:white;color:var(--ink);border-color:var(--line)}.notice{background:#fff8e9;border:1px solid #f1e2bd;color:#80652d;padding:13px 15px;border-radius:13px;font-size:11px;line-height:1.8;margin-bottom:16px}.muted{color:var(--muted)}.small{font-size:11px}.hidden{display:none!important}
-.modal-backdrop{position:fixed;inset:0;background:#0c1827a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-backdrop.show{display:flex}.modal{background:white;width:min(440px,100%);border-radius:22px;padding:25px;box-shadow:0 25px 80px #0003}.modal h2{font:700 21px 'Readex Pro';margin:0 0 7px}.modal p{font-size:12px;color:var(--muted);line-height:1.8}.modal .field input{background:#f9fafb}.modal-actions{display:flex;gap:9px;margin-top:17px}.secondary-btn{background:#eef1f5;color:#344255;border-radius:11px;padding:10px 15px}
-.toast{position:fixed;bottom:22px;left:22px;background:#172b3c;color:white;border-radius:12px;padding:12px 17px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:40;pointer-events:none}.toast.show{opacity:1;transform:none}
-.mobile-nav{display:none}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.subject-cards,.resource-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:780px){.app{display:block}.sidebar{position:fixed;right:-270px;width:255px;transition:right .3s;height:100dvh}.sidebar.open{right:0;box-shadow:-15px 0 40px #101c2c33}main{padding:20px 15px 90px}.mobile-menu{display:block}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.top-actions{gap:6px}.date-pill{display:none}.dashboard-grid,.lower-grid,.detail-layout,.grade-grid,.timer-page-grid,.settings-grid{grid-template-columns:1fr}.subject-cards,.resource-grid{grid-template-columns:1fr 1fr}.subject-row{grid-template-columns:38px minmax(90px,1fr) minmax(75px,.8fr) 37px;gap:8px}.card{padding:16px}.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:15}.mobile-nav button{background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;min-width:50px}.mobile-nav button.active{color:var(--accent);font-weight:700}.mobile-nav span{font-size:18px}.save-state{font-size:10px;padding:8px}.topbar{margin-bottom:20px}#examPanels{grid-template-columns:1fr!important}}
-@media(max-width:430px){.stats{gap:9px}.stat-card{padding:13px}.stat-value{font-size:23px}.subject-cards,.resource-grid{grid-template-columns:1fr}.subject-row{grid-template-columns:35px 1fr 75px 34px}.subject-row .progress-track{height:6px}.subject-row b{font-size:11px}.percent{font-size:10px}.unit{grid-template-columns:1fr}.unit-actions{justify-content:space-between}.grade-input{grid-template-columns:1fr 82px}.timer-controls{gap:6px}.timer-controls button{padding:10px 13px}}
-
-.official-schedule{margin-bottom:18px}.official-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}.official-table{width:100%;border-collapse:collapse;min-width:620px;text-align:center;font-size:12px}.official-table th{background:#eef2f6;font-weight:700;padding:12px 9px}.official-table td{padding:10px 9px;border-top:1px solid var(--line);line-height:1.7}.official-table tbody tr:nth-child(even):not(.official-break){background:#fafbfd}.official-break td{background:#f1f3f5;font-weight:600;color:#596678;padding:8px}.official-pdf{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.official-pdf summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:700}.official-pdf iframe{display:block;width:100%;height:720px;border:1px solid var(--line);border-radius:12px;margin-top:12px}@media(max-width:650px){.official-schedule .section-head{align-items:flex-start;flex-direction:column}.official-pdf iframe{height:520px}}
-
-.notebook-link{display:flex;align-items:center;gap:12px;margin:8px 0 4px;padding:12px 13px;border-radius:12px;background:linear-gradient(110deg,#315f70,#397d70);color:#fff;text-decoration:none;font-weight:600;font-size:13px;box-shadow:0 8px 18px #07152230;transition:.2s}.notebook-link:hover{filter:brightness(1.1);transform:translateY(-1px)}.notebook-link .ico{width:22px;text-align:center;font-size:18px}.ai-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:18px 20px;border-radius:18px;background:linear-gradient(115deg,#edf5f4,#f3f0fb);border:1px solid #dce8e8}.ai-banner-copy{display:flex;align-items:center;gap:13px}.ai-banner-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;background:#e0eee9;display:grid;place-items:center;font-size:23px}.ai-banner h2{font:600 15px 'Readex Pro';margin:0 0 5px}.ai-banner p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}.ai-banner .primary-btn{text-decoration:none;white-space:nowrap}@media(max-width:650px){.ai-banner{align-items:flex-start;flex-direction:column}.ai-banner .primary-btn{width:100%;text-align:center}}
-
-/* تنسيقات الجدول الدراسي التفاعلي المدمج + أنيميشن الاحتفال */
-.study-plan-banner{background:linear-gradient(125deg,#13273a,#1e444a);color:#fff;border-radius:19px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden}
-.study-plan-banner h2{font:700 20px 'Readex Pro';margin:0 0 6px}
-.study-plan-banner p{font-size:12px;color:#b8cdd4;margin:0}
-.plan-progress-wrap{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1c}
-.plan-progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
-.plan-progress-bar-bg{height:10px;background:#0b1926;border-radius:99px;overflow:hidden;padding:2px}
-.plan-progress-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6cb69c,#43c59e);transition:width .5s ease}
-.plan-sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
-@media(max-width:900px){.plan-sub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.plan-sub-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:right;transition:.2s;display:flex;flex-direction:column;gap:5px}
-.plan-sub-card:hover{border-color:#93c5b4;transform:translateY(-2px)}
-.plan-sub-card.selected{background:#eef7f4;border-color:var(--accent);box-shadow:0 0 0 2px #438b7825}
-.plan-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.plan-phase-btns{display:flex;flex-wrap:wrap;gap:6px}
-.plan-phase-btn{background:#eef1f5;color:#4a586b;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:600;transition:.2s}
-.plan-phase-btn.active{background:var(--accent);color:#fff}
-.schedule-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
-.schedule-table{width:100%;border-collapse:collapse;min-width:740px;text-align:right;font-size:12px}
-.schedule-table th{background:#f3f6f9;padding:13px 14px;font-weight:700;color:#415064;border-bottom:1px solid var(--line)}
-.schedule-table td{padding:11px 12px;border-bottom:1px solid #eff2f6;vertical-align:top}
-.slot-card{border:1px solid #e6ebf1;background:#fafbfd;border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:.2s;user-select:none}
-.slot-card:hover{border-color:#97c7b7;background:#fff}
-.slot-card.done{background:#eef8f4;border-color:#bfe3d5}
-.slot-card.exam{background:#fdf2f2;border-color:#f3caca}
-.slot-card.dimmed{opacity:.35}
-.slot-card input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer}
-.slot-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;background:#e9eef4;color:#27384c}
-.slot-tag-priority{background:#fef0c7;color:#8a5a00;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
-.slot-tag-exam{background:#d96b6b;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
-.slot-text{margin:6px 0 0;font-weight:600;line-height:1.55;color:var(--ink)}
-.slot-card.done .slot-text{text-decoration:line-through;color:var(--muted)}
-.custom-mins-box{display:inline-flex;align-items:center;gap:5px;background:#f0f3f6;padding:5px 10px;border-radius:10px;font-size:12px}
-.custom-mins-box input{width:46px;border:1px solid var(--line);border-radius:7px;padding:3px;text-align:center;background:#fff;font-weight:700}
-
-@keyframes confettiFall{0%{transform:translateY(-12vh) rotate(0deg) scale(.9);opacity:1}100%{transform:translateY(105vh) rotate(720deg) scale(1.1);opacity:0}}
-@keyframes popIn{0%{transform:scale(.65) translateY(20px);opacity:0}70%{transform:scale(1.04) translateY(-4px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
-@keyframes trophyBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
-.confetti-piece{position:fixed;top:-20px;z-index:70;pointer-events:none;animation:confettiFall linear forwards}
-.celebration-card{animation:popIn .55s cubic-bezier(.22,1,.36,1) forwards;text-align:center;background:linear-gradient(180deg,#fff,#eef9f4 60%,#fff9eb)}
-.trophy-bounce{display:inline-block;font-size:56px;animation:trophyBounce 1.8s ease-in-out infinite}
-
-/* القائمة الجانبية القابلة للطي */
-.app{grid-template-columns:255px minmax(0,1fr);transition:grid-template-columns .28s ease}
-.sidebar{transition:width .28s ease,padding .28s ease,transform .3s ease}
-.brand{position:relative;padding-left:2px;padding-right:2px;min-height:48px}
-.brand-copy{min-width:0;overflow:hidden;white-space:nowrap;transition:opacity .18s ease,width .25s ease}
-.sidebar-collapse-btn{margin-right:auto;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#ffffff12;color:#eaf0f6;font-size:18px;transition:background .2s,transform .2s}
-.sidebar-collapse-btn:hover{background:#ffffff22;transform:scale(1.04)}
-.sidebar-backdrop{display:none}
-.app.sidebar-collapsed{grid-template-columns:78px minmax(0,1fr)}
-.app.sidebar-collapsed .sidebar{padding:22px 10px}
-.app.sidebar-collapsed .brand{justify-content:center;padding-bottom:50px}
-.app.sidebar-collapsed .brand-copy,
-.app.sidebar-collapsed .nav-label,
-.app.sidebar-collapsed .nav button .nav-text,
-.app.sidebar-collapsed .notebook-link .link-text,
-.app.sidebar-collapsed .profile-copy{display:none}
-.app.sidebar-collapsed .brand-mark{flex:0 0 43px}
-.app.sidebar-collapsed .sidebar-collapse-btn{position:absolute;top:54px;left:50%;transform:translateX(-50%);margin:0}
-.app.sidebar-collapsed .nav button{justify-content:center;padding:13px 7px;min-height:46px}
-.app.sidebar-collapsed .nav button .ico{width:auto;font-size:19px}
-.app.sidebar-collapsed .notebook-link{justify-content:center;padding:12px 5px}
-.app.sidebar-collapsed .notebook-link .ico{width:auto}
-.app.sidebar-collapsed .profile-mini{justify-content:center;padding:9px 4px}
-.app.sidebar-collapsed .sidebar-collapse-btn:hover{transform:translateX(-50%) scale(1.04)}
-.topbar-toggle{display:inline-grid;place-items:center;width:42px;height:42px;flex:0 0 42px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:19px;transition:.2s}
-.topbar-toggle:hover{border-color:#b8d7cc;background:#f7fbf9}
-@media(max-width:780px){
- .app,.app.sidebar-collapsed{display:block}
- .sidebar{width:255px;padding:22px 18px;right:-270px;left:auto;z-index:35}
- .sidebar.open{right:0}
- .app.sidebar-collapsed .sidebar{width:255px;padding:22px 18px}
- .app.sidebar-collapsed .brand{justify-content:flex-start;padding-bottom:28px}
- .app.sidebar-collapsed .brand-copy,.app.sidebar-collapsed .nav-label,
- .app.sidebar-collapsed .nav button .nav-text,.app.sidebar-collapsed .notebook-link .link-text,
- .app.sidebar-collapsed .profile-copy{display:initial}
- .app.sidebar-collapsed .sidebar-collapse-btn{position:static;transform:none;margin-right:auto}
- .app.sidebar-collapsed .nav button{justify-content:flex-start;padding:12px 13px}
- .app.sidebar-collapsed .notebook-link{justify-content:flex-start;padding:12px 13px}
- .app.sidebar-collapsed .profile-mini{justify-content:flex-start;padding:13px}
- .sidebar-backdrop.show{display:block;position:fixed;inset:0;background:#07132199;backdrop-filter:blur(2px);z-index:34;opacity:1}
- .topbar-toggle{display:none}
-}
-@media(min-width:781px){.mobile-menu{display:inline-grid;place-items:center;width:42px;height:42px;flex:0 0 42px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:19px}}
-@media(prefers-reduced-motion:reduce){.app,.sidebar,.brand-copy,.sidebar-collapse-btn,.topbar-toggle{transition:none!important}}
-
-
-/* الوضع الليلي */
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
-.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1420;--surface:#151f2d;--surface2:#1b2939;--ink:#e7edf5;--muted:#9aa9ba;--line:#2a394b;--nav:#091321;--nav2:#13243a;--accent:#70b9a2;--accent2:#1c3a35;--gold:#e2b75e;--red:#e17d7d;--blue:#87a8ed;--shadow:0 12px 35px rgba(0,0,0,.22)}
-:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .exam-item,
-:root[data-theme="dark"] .exam-item input,
-:root[data-theme="dark"] .exam-item select,
-:root[data-theme="dark"] .date-pill,
-:root[data-theme="dark"] .save-state,
-:root[data-theme="dark"] .theme-toggle,
-:root[data-theme="dark"] .mobile-menu,
-:root[data-theme="dark"] .topbar-toggle,
-:root[data-theme="dark"] .search,
-:root[data-theme="dark"] .filter,
-:root[data-theme="dark"] .back-btn,
-:root[data-theme="dark"] .detail-head .back-btn,
-:root[data-theme="dark"] .field input,
-:root[data-theme="dark"] .field select,
-:root[data-theme="dark"] .modal-card,
-:root[data-theme="dark"] .mobile-nav{background:var(--surface);color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea{background-color:var(--surface2);color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] select option{background:var(--surface);color:var(--ink)}
-:root[data-theme="dark"] .exam-hero{background:linear-gradient(120deg,#172c2b,#1b2b35);border-color:#2d5148}
-:root[data-theme="dark"] .subject-row{border-color:var(--line)}
-:root[data-theme="dark"] .subject-row:hover{border-color:#477d6c}
-:root[data-theme="dark"] .plan-day,
-:root[data-theme="dark"] .mini-stat,
-:root[data-theme="dark"] .resource-item,
-:root[data-theme="dark"] .grade-row{border-color:var(--line)}
-:root[data-theme="dark"] .plan-task{border-color:var(--line)}
-:root[data-theme="dark"] .progress-track{background:#293747}
-:root[data-theme="dark"] .timeline-dot{box-shadow:0 0 0 4px #263545}
-:root[data-theme="dark"] .mobile-nav{border-top-color:var(--line)}
-:root[data-theme="dark"] .topbar-toggle:hover,
-:root[data-theme="dark"] .theme-toggle:hover{background:#223346}
-:root[data-theme="dark"] .ai-banner{border-color:#344657}
-:root[data-theme="dark"] .welcome-modal,
-:root[data-theme="dark"] .modal{background:#0d1420cc}
-:root[data-theme="dark"] .stat-icon{filter:brightness(.82)}
-@media(max-width:650px){.theme-toggle{padding:8px 10px}.theme-toggle span{display:none}.top-actions{gap:6px}}
-
-
-
-/* تغطية الوضع الليلي لجميع أقسام المنصة */
-:root[data-theme="dark"] {
-  --bg: #0b1220;
-  --surface: #141e2c;
-  --surface2: #1b2939;
-  --ink: #e8eef6;
-  --muted: #a0aec0;
-  --line: #2b3a4d;
-  --accent: #79c3aa;
-  --accent2: #203d37;
-  --shadow: 0 14px 38px rgba(0,0,0,.28);
-}
-:root[data-theme="dark"] body,
-:root[data-theme="dark"] .app,
-:root[data-theme="dark"] main { background: var(--bg); color: var(--ink); }
-
-:root[data-theme="dark"] .date-pill,
-:root[data-theme="dark"] .save-state,
-:root[data-theme="dark"] .mobile-menu,
-:root[data-theme="dark"] .topbar-toggle,
-:root[data-theme="dark"] .theme-toggle,
-:root[data-theme="dark"] .search,
-:root[data-theme="dark"] .filter,
-:root[data-theme="dark"] .back-btn,
-:root[data-theme="dark"] .status-select,
-:root[data-theme="dark"] .grade-input input,
-:root[data-theme="dark"] .custom-mins-box input,
-:root[data-theme="dark"] .schedule-table-wrap,
-:root[data-theme="dark"] .official-table-wrap,
-:root[data-theme="dark"] .unit,
-:root[data-theme="dark"] .plan-day,
-:root[data-theme="dark"] .plan-sub-card,
-:root[data-theme="dark"] .slot-card,
-:root[data-theme="dark"] .resource-item,
-:root[data-theme="dark"] .grade-row,
-:root[data-theme="dark"] .mini-stat,
-:root[data-theme="dark"] .exam-item,
-:root[data-theme="dark"] .exam-item input,
-:root[data-theme="dark"] .exam-item select,
-:root[data-theme="dark"] .field input,
-:root[data-theme="dark"] .field select,
-:root[data-theme="dark"] .focus-select select,
-:root[data-theme="dark"] .modal,
-:root[data-theme="dark"] .modal-card {
-  background-color: var(--surface) !important;
-  color: var(--ink);
-  border-color: var(--line) !important;
-}
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea {
-  background-color: var(--surface2) !important;
-  color: var(--ink) !important;
-  border-color: var(--line) !important;
-}
-:root[data-theme="dark"] input::placeholder,
-:root[data-theme="dark"] textarea::placeholder { color: #8292a6; }
-:root[data-theme="dark"] select option { background: var(--surface); color: var(--ink); }
-
-:root[data-theme="dark"] .exam-hero {
-  background: linear-gradient(120deg,#172d2b,#1a2938) !important;
-  border-color: #315348 !important;
-}
-:root[data-theme="dark"] .subject-row,
-:root[data-theme="dark"] .subject-row:hover,
-:root[data-theme="dark"] .subject-card:hover,
-:root[data-theme="dark"] .plan-sub-card:hover,
-:root[data-theme="dark"] .slot-card:hover {
-  background-color: #192738;
-  border-color: #456b60 !important;
-}
-:root[data-theme="dark"] .plan-sub-card.selected,
-:root[data-theme="dark"] .slot-card.done {
-  background: #1b3932 !important;
-  border-color: #477e6c !important;
-}
-:root[data-theme="dark"] .slot-card.exam {
-  background: #3b252b !important;
-  border-color: #70414a !important;
-}
-:root[data-theme="dark"] .slot-badge {
-  background: #29394b;
-  color: #dce7f2;
-}
-:root[data-theme="dark"] .slot-tag-priority {
-  background: #49391c;
-  color: #f2ce7d;
-}
-:root[data-theme="dark"] .custom-mins-box,
-:root[data-theme="dark"] .mode-btn,
-:root[data-theme="dark"] .timer-center .timer-controls .ghost-btn,
-:root[data-theme="dark"] .secondary-btn {
-  background: #263447 !important;
-  color: #dce6f1 !important;
-  border-color: var(--line) !important;
-}
-:root[data-theme="dark"] .mode-btn.active {
-  background: #203d37 !important;
-  color: #9de0c7 !important;
-}
-:root[data-theme="dark"] .grade-total {
-  background: linear-gradient(135deg,#1b3933,#1c2936) !important;
-  color: var(--ink);
-}
-:root[data-theme="dark"] .grade-total strong,
-:root[data-theme="dark"] .exam-hero .count { color: #8ed2b9; }
-:root[data-theme="dark"] .notice {
-  background: #382f20 !important;
-  border-color: #65502c !important;
-  color: #ead39b !important;
-}
-:root[data-theme="dark"] .official-table th,
-:root[data-theme="dark"] .schedule-table th {
-  background: #223247 !important;
-  color: #e3ebf4 !important;
-  border-color: var(--line) !important;
-}
-:root[data-theme="dark"] .official-table td,
-:root[data-theme="dark"] .schedule-table td {
-  border-color: var(--line) !important;
-  color: var(--ink);
-}
-:root[data-theme="dark"] .official-table tbody tr:nth-child(even):not(.official-break) {
-  background: #172333 !important;
-}
-:root[data-theme="dark"] .official-break td {
-  background: #263447 !important;
-  color: #cbd6e3 !important;
-}
-:root[data-theme="dark"] .schedule-table-wrap { background: var(--surface) !important; }
-:root[data-theme="dark"] .schedule-table td { background-color: transparent; }
-:root[data-theme="dark"] .resource-icon {
-  background: #3b3027 !important;
-}
-:root[data-theme="dark"] .ai-banner {
-  background: linear-gradient(115deg,#1a302f,#29263b) !important;
-  border-color: #354b4d !important;
-}
-:root[data-theme="dark"] .ai-banner-icon {
-  background: #254139 !important;
-  color: #a4dfc9;
-}
-:root[data-theme="dark"] .celebration-card {
-  background: linear-gradient(180deg,#182a2b,#1c3931 60%,#3a3322) !important;
-  color: var(--ink);
-}
-:root[data-theme="dark"] .modal-backdrop,
-:root[data-theme="dark"] .welcome-modal { background: rgba(3,8,15,.82) !important; }
-:root[data-theme="dark"] .modal { background: #141e2c !important; }
-:root[data-theme="dark"] .modal .field input { background: var(--surface2) !important; }
-:root[data-theme="dark"] .timeline-dot { box-shadow: 0 0 0 4px #29394a; }
-:root[data-theme="dark"] .progress-track { background: #2a394b; }
-:root[data-theme="dark"] .plan-task,
-:root[data-theme="dark"] .grade-input,
-:root[data-theme="dark"] .official-pdf { border-color: var(--line) !important; }
-:root[data-theme="dark"] .official-pdf iframe { background: #fff; }
-:root[data-theme="dark"] .timer-center .focus-select select {
-  background: var(--surface2) !important;
-  color: var(--ink) !important;
-}
-:root[data-theme="dark"] .focus-select option { background: var(--surface); color: var(--ink); }
-:root[data-theme="dark"] .stat-icon,
-:root[data-theme="dark"] .subject-icon,
-:root[data-theme="dark"] .avatar { filter: brightness(.78) saturate(.85); }
-:root[data-theme="dark"] .sidebar {
-  background: linear-gradient(165deg,#080f1b,#101f31 75%,#173044);
-}
-:root[data-theme="dark"] .mobile-nav {
-  background: #111b29 !important;
-  border-color: var(--line) !important;
-}
-:root[data-theme="dark"] .mobile-nav button { color: #a0aec0; }
-:root[data-theme="dark"] .mobile-nav button.active { color: #8ed2b9; }
-:root[data-theme="dark"] .toast { background: #26394b; color: #f1f5f9; }
-:root[data-theme="dark"] .empty,
-:root[data-theme="dark"] .muted,
-:root[data-theme="dark"] .file-hint { color: var(--muted); }
-:root[data-theme="dark"] .link-btn,
-:root[data-theme="dark"] .resource-card a,
-:root[data-theme="dark"] .official-pdf summary { color: #8ed2b9; }
-:root[data-theme="dark"] .topbar-toggle:hover,
-:root[data-theme="dark"] .theme-toggle:hover,
-:root[data-theme="dark"] .mobile-menu:hover { background: #26394b !important; }
-:root[data-theme="dark"] ::selection { background: #356b5b; color: white; }
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول المذاكرة والامتحانات التفاعلي - دبلوم التعليم العام</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خط تجوال / القاهرة للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .task-checked {
+            text-decoration: line-through;
+            opacity: 0.65;
+        }
+        /* حركات وأنيميشن الاحتفال عند الوصول لـ 100% */
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-12vh) rotate(0deg) scale(0.9);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.6) translateY(20px);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05) translateY(-4px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes trophyBounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.08);
+            }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        .celebration-card-anim {
+            animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .trophy-anim {
+            animation: trophyBounce 1.8s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body>
-<div class="app">
-<aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
- <div class="brand"><div class="brand-mark">م</div><div class="brand-copy"><strong>مَساري</strong><small>رفيق استعدادك للاختبارات</small></div><button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="طي القائمة الجانبية" title="طي القائمة الجانبية">☰</button></div>
- <div class="nav-label">مساحة الدراسة</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="nav-text">الرئيسية</span></button>
-  <button data-page="plan"><span class="ico">📅</span><span class="nav-text">جدول المذاكرة التفاعلي</span></button>
-  <button data-page="subjects"><span class="ico">▦</span><span class="nav-text">المواد والوحدات</span></button>
-  <button data-page="grades"><span class="ico">◈</span><span class="nav-text">توزيع الدرجات</span></button>
-  <button data-page="timer"><span class="ico">◷</span><span class="nav-text">المؤقت والتركيز</span></button>
-  <button data-page="resources"><span class="ico">▤</span><span class="nav-text">الملخصات والاختبارات</span></button>
- </nav>
- <a class="notebook-link" href="https://notebook.google.com/notebook/5c3039ec-adb2-4f93-9f7c-5dff34952e47" target="_blank" rel="noopener noreferrer"><span class="ico">✦</span><span class="link-text">المساعد الدراسي الذكي ↗</span></a>
- <div class="nav-label">الحساب</div>
- <nav class="nav"><button data-page="settings"><span class="ico">⚙</span><span class="nav-text">الإعدادات والبيانات</span></button></nav>
- <div class="side-bottom"><div class="profile-mini"><div class="avatar" id="avatarLetter">ط</div><div class="profile-copy"><b id="profileName">طالب الصف الثاني عشر</b><small>الفصل الدراسي الأول</small></div></div></div>
-</aside>
-<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
-<main>
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:11px"><button class="topbar-toggle" id="desktopToggleBtn" type="button" aria-label="طي أو توسيع القائمة الجانبية" title="طي أو توسيع القائمة (Alt+M)">☰</button><button class="mobile-menu" id="menuBtn" type="button" aria-label="فتح القائمة الجانبية" aria-expanded="false" title="القائمة الجانبية">☰</button><div><div class="eyebrow" id="greeting">مساحة هادئة للإنجاز خطوة بخطوة</div><h1 id="pageTitle">مرحبًا بك، لنبدأ يومًا مثمرًا</h1></div></div>
-  <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الليلي" title="تفعيل الوضع الليلي">🌙 <span>الوضع الليلي</span></button><div class="save-state"><i class="dot"></i><span id="saveLabel">الحفظ التلقائي مفعّل</span></div><div class="date-pill" id="todayDate"></div></div>
- </header>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
 
- <section class="page active" id="page-dashboard">
-  <div class="grid stats">
-   <div class="card stat-card" style="--tint:#e3f2ed"><div class="stat-head">إنجاز الخطة اليومية <span class="stat-icon">↗</span></div><div class="stat-value" id="overallPct">0%</div><div class="stat-note" id="completedCount">0 من 54 مهمة مكتملة</div></div>
-   <div class="card stat-card" style="--tint:#fff2dc"><div class="stat-head">وقت المذاكرة <span class="stat-icon">◷</span></div><div class="stat-value" id="totalStudy">0 د</div><div class="stat-note">إجمالي الوقت المسجل</div></div>
-   <div class="card stat-card" style="--tint:#e9efff"><div class="stat-head">المواد الدراسية <span class="stat-icon">▦</span></div><div class="stat-value" id="subjectCount">8</div><div class="stat-note">مواد في خطتك الدراسية</div></div>
-   <div class="card stat-card" style="--tint:#fce9e9"><div class="stat-head">الوحدات قيد المراجعة <span class="stat-icon">◎</span></div><div class="stat-value" id="reviewCount">0</div><div class="stat-note">يمكنك إكمالها اليوم</div></div>
-  </div>
-  <section class="ai-banner" aria-label="المساعد الدراسي الذكي">
-   <div class="ai-banner-copy"><div class="ai-banner-icon">✦</div><div><h2>المساعد الدراسي الذكي</h2><p>افتح مساعدك الدراسي في NotebookLM لمراجعة مصادرك وطرح الأسئلة عليها.</p></div></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="primary-btn" data-goto="plan">جدول المذاكرة التفاعلي 📅</button>
-    <a class="secondary-btn" style="text-decoration:none;font-weight:600;display:inline-flex;align-items:center" href="https://notebook.google.com/notebook/5c3039ec-adb2-4f93-9f7c-5dff34952e47" target="_blank" rel="noopener noreferrer">المساعد الذكي ↗</a>
-   </div>
-  </section>
-  <section class="card official-schedule" aria-labelledby="officialScheduleTitle">
-   <div class="section-head"><div><h2 id="officialScheduleTitle">جدول امتحان دبلوم التعليم العام</h2><p>الفصل الدراسي الأول – الدور الأول · للعام الدراسي ١٤٤٨ / ١٤٤٩ هـ – ٢٠٢٦ / ٢٠٢٧ م</p></div><a class="primary-btn" href="official-ministry-exam-schedule.pdf" target="_blank" rel="noopener" style="text-decoration:none">عرض ملف الوزارة الأصلي ↗</a></div>
-   <div class="notice">الجدول التالي منقول كما ورد في ملف وزارة التعليم المرفق دون تغيير مواعيده أو مواده. زمن كل امتحان ثلاث ساعات، ووقت الإجابة من ٨:٠٠ صباحًا إلى ١١:٠٠ صباحًا (وامتحان الرياضة المدرسية الثلاثاء ٢٠٢٦/١٢/٢٩م من ١٠:٣٠ إلى ١٢:٣٠).</div>
-   <div class="official-table-wrap"><table class="official-table"><thead><tr><th>اليوم</th><th>التاريخ</th><th>المواد</th><th>زمن الامتحان</th><th>وقت الإجابة</th></tr></thead><tbody>
-    <tr><td>الثلاثاء</td><td>٢٠٢٦/١٢/٢٩م</td><td>الرياضة المدرسية</td><td>ساعتان</td><td>١٠:٣٠ – ١٢:٣٠ ظهرًا</td></tr>
-    <tr><td>الخميس</td><td>٢٠٢٦/١٢/٣١م</td><td>الرياضيات الأساسية<br>الرياضيات المتقدمة</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr class="official-break"><td colspan="5">الجمعة والسبت (١–٢ / ١ / ٢٠٢٧م)</td></tr>
-    <tr><td>الأحد</td><td>٢٠٢٧/١/٣م</td><td>اللغة العربية</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الاثنين</td><td>٢٠٢٧/١/٤م</td><td>التاريخ (العالم من حولي)</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الثلاثاء</td><td>٢٠٢٧/١/٥م</td><td>الأحياء</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الأربعاء</td><td>٢٠٢٧/١/٦م</td><td>الدراسات الاجتماعية (هذا وطني)</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr class="official-break"><td colspan="5">الخميس (٧ / ١ / ٢٠٢٧م)</td></tr>
-    <tr class="official-break"><td colspan="5">الجمعة والسبت (٨–٩ / ١ / ٢٠٢٧م)</td></tr>
-    <tr><td>الأحد</td><td>٢٠٢٧/١/١٠م</td><td>الفيزياء</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الاثنين</td><td>٢٠٢٧/١/١١م</td><td>العلوم البيئية</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الثلاثاء</td><td>٢٠٢٧/١/١٢م</td><td>اللغة الإنجليزية</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الأربعاء</td><td>٢٠٢٧/١/١٣م</td><td>الجغرافيا والتقنيات الحديثة</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr class="official-break"><td colspan="5">الخميس (١٤ / ١ / ٢٠٢٧م)</td></tr>
-    <tr class="official-break"><td colspan="5">الجمعة والسبت (١٥–١٦ / ١ / ٢٠٢٧م)</td></tr>
-    <tr><td>الأحد</td><td>٢٠٢٧/١/١٧م</td><td>الكيمياء</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-    <tr><td>الاثنين</td><td>٢٠٢٧/١/١٨م</td><td>التربية الإسلامية</td><td>ثلاث ساعات</td><td>٨:٠٠ – ١١:٠٠ صباحًا</td></tr>
-   </tbody></table></div>
-   <p class="file-hint" style="margin-top:10px">ملاحظة الوزارة: يُطبق هذا الجدول على المواد المشتركة لطلبة دبلوم التعليم المهني والتقني.</p>
-   <details class="official-pdf"><summary>معاينة نسخة الوزارة الأصلية (PDF)</summary><iframe title="جدول امتحان دبلوم التعليم العام - وزارة التعليم" src="official-ministry-exam-schedule.pdf" loading="lazy"></iframe></details>
-  </section>
-  <div class="exam-hero"><div><h2 id="nextExamTitle">الامتحان القادم</h2><div id="nextExamDetail" class="small muted">مواعيد الامتحانات الرسمية جاهزة للعد التنازلي.</div></div><div style="display:flex;align-items:center;gap:14px"><div class="count" id="nextExamCount">—</div><div class="small muted">يوم متبقٍ</div><button class="primary-btn" id="openExamSetup">تعديل مواعيد الامتحانات</button></div></div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-bottom:18px" id="examPanels">
-   <div class="card"><div class="section-head"><div><h2>موادك ومواعيد امتحاناتها</h2><p>مُعبّأة مسبقًا حسب الجدول الوزاري ويمكنك تعديلها</p></div><div class="exam-tools"><button class="secondary-btn" id="importExamBtn">استيراد جدول الامتحانات</button><input type="file" id="examFile" accept=".csv,.json,text/csv,application/json" class="hidden"></div></div><div class="file-hint">فعّل المواد التي ستدخل امتحانها فقط. اختر التاريخ من التقويم أو استخدم الاختيار السريع، ثم اختر الوقت من القائمة.</div><div id="examEditor" class="exam-list" style="margin-top:12px"></div><div class="file-hint" style="margin-top:10px">لملف CSV استخدم الأعمدة: subject,date,time (مثال: math,2026-12-31,08:00).</div></div>
-   <div class="card"><div class="section-head"><div><h2>خطة المذاكرة المقترحة</h2><p>توزيع الوحدات غير المكتملة حتى موعد كل امتحان</p></div><button class="link-btn" data-goto="plan">الجدول الكامل ←</button></div><div id="studyPlan" class="plan-list"><div class="empty">أدخل مواعيد الامتحانات واختر موادك لاقتراح خطة يومية.</div></div></div>
-  </div>
-  <div class="grid dashboard-grid">
-   <div class="card"><div class="section-head"><div><h2>تقدم المواد</h2><p>تابع إنجازك في كل مادة</p></div><button class="link-btn" data-goto="subjects">عرض الكل ←</button></div><div class="subject-list" id="dashboardSubjects"></div></div>
-   <div class="card focus-card"><div class="section-head"><div><h2>جلسة التركيز</h2><p>ابدأ جلسة قصيرة وامنح دراستك تركيزك</p></div><span>✦</span></div><div class="timer-display" id="dashTimer">25:00</div><div class="timer-caption" id="dashTimerCaption">جلسة تركيز · 25 دقيقة</div><div class="timer-controls"><button class="primary-btn" id="dashStart">ابدأ الجلسة</button><button class="ghost-btn" id="dashReset">إعادة</button></div><div class="focus-select"><select id="dashSubject"></select><select id="dashUnit"></select></div></div>
-  </div>
-  <div class="grid lower-grid">
-   <div class="card"><div class="section-head"><div><h2>مسار الإنجاز</h2><p>آخر الوحدات والمهام التي عملت عليها</p></div></div><div class="unit-timeline" id="recentActivity"><div class="empty">ستظهر أنشطتك هنا عند بدء المذاكرة.</div></div></div>
-   <div class="card"><div class="section-head"><div><h2>خطوتك التالية</h2><p>اقتراح بسيط لتنظيم المراجعة</p></div></div><div id="nextStep" class="empty">حدّد حالة وحداتك لتظهر لك الخطوة التالية.</div></div>
-  </div>
- </section>
+    <!-- الشريط العلوي والإحصائيات -->
+    <header class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-blue-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">2026 / 2027</span>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">خطة المذاكرة والامتحانات التفاعلية</h1>
+                    </div>
+                    <p class="text-indigo-200 text-xs sm:text-sm mt-1">من 10 ديسمبر 2026 وحتى نهاية الامتحانات 18 يناير 2027 • الحفظ التلقائي مفعّل</p>
+                </div>
 
- <!-- صفحة الجدول الدراسي التفاعلي المدمجة -->
- <section class="page" id="page-plan">
-  <div class="study-plan-banner">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-    <div>
-     <h2>خطة المذاكرة والامتحانات التفاعلية (10 ديسمبر – 18 يناير)</h2>
-     <p>موزعة على الفترة الصباحية والفترة المسائية حسب أوزان الدرجات الرسمية لكل مادة</p>
+                <!-- مؤقت الدراسة المتكامل (تركيز مخصص / استراحة / عد تصاعدي) -->
+                <div class="flex flex-col gap-2 bg-white/10 backdrop-blur-sm border border-white/15 p-2.5 rounded-2xl self-start md:self-auto">
+                    <!-- أزرار اختيار الوضع -->
+                    <div class="flex items-center gap-1 bg-indigo-950/50 p-1 rounded-xl">
+                        <button onclick="setTimerMode('focus')" id="mode-focus" class="timer-mode-btn bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                            تركيز
+                        </button>
+                        <button onclick="setTimerMode('break')" id="mode-break" class="timer-mode-btn text-indigo-200 hover:text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                            استراحة 5د
+                        </button>
+                        <button onclick="setTimerMode('stopwatch')" id="mode-stopwatch" class="timer-mode-btn text-indigo-200 hover:text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                            عد تصاعدي
+                        </button>
+                    </div>
+
+                    <!-- شاشة الوقت وأزرار التحكم -->
+                    <div class="flex items-center justify-between gap-3 px-1">
+                        <div class="flex items-center gap-2">
+                            <div id="timer-display" class="text-xl font-extrabold font-mono tracking-wider text-amber-300">25:00</div>
+                            <!-- حقل تخصيص الدقائق يظهر في وضع التركيز -->
+                            <div id="custom-mins-wrapper" class="flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded-lg border border-white/10" title="تخصيص مدة التركيز بالدقائق">
+                                <input type="number" id="custom-focus-input" value="25" min="1" max="180" onchange="applyCustomFocus()" class="w-10 bg-transparent text-center text-xs font-bold text-white focus:outline-none">
+                                <span class="text-[10px] text-indigo-200">د</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button id="timer-toggle" onclick="toggleTimer()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition shadow-sm">
+                                ابدأ
+                            </button>
+                            <button onclick="resetTimer()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+                                إعادة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم العام -->
+            <div class="mt-4 pt-3 border-t border-white/15">
+                <div class="flex flex-wrap items-center justify-between text-xs sm:text-sm mb-1.5 gap-2">
+                    <span class="font-bold text-indigo-100">نسبة الإنجاز الكلية للخطة:</span>
+                    <div class="flex items-center gap-3">
+                        <span id="completed-count" class="text-indigo-200 font-semibold">0 من 54 مهمة مكتملة</span>
+                        <span id="total-percentage" class="bg-white text-indigo-900 font-extrabold px-2.5 py-0.5 rounded-lg text-xs">0%</span>
+                    </div>
+                </div>
+                <div class="w-full bg-indigo-950/70 rounded-full h-3 overflow-hidden p-0.5 border border-white/10">
+                    <div id="total-progress-bar" class="bg-gradient-to-l from-emerald-400 to-teal-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- بطاقات تقدم المواد الثمانية -->
+        <section>
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                    <span>📊</span>
+                    <span>متابعة الإنجاز حسب المادة</span>
+                </h2>
+                <button onclick="confirmReset()" class="text-xs text-rose-600 hover:text-rose-700 font-bold bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition">
+                    تصفير التقدم
+                </button>
+            </div>
+            <div id="subjects-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                <!-- يتم توليد البطاقات بواسطة JS -->
+            </div>
+        </section>
+
+        <!-- شريط الفلاتر والبحث -->
+        <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3 justify-between">
+                <!-- أزرار المراحل -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setPhaseFilter('all')" data-phase="all" class="phase-btn active bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        الجدول الكامل (27 يوم/فترة)
+                    </button>
+                    <button onclick="setPhaseFilter('study')" data-phase="study" class="phase-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        مرحلة إنهاء الوحدات (10 - 27 ديسمبر)
+                    </button>
+                    <button onclick="setPhaseFilter('exams')" data-phase="exams" class="phase-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        المراجعة والامتحانات (28 ديسمبر - 18 يناير)
+                    </button>
+                    <button onclick="setPhaseFilter('pending')" data-phase="pending" class="phase-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        المهام المتبقية فقط
+                    </button>
+                </div>
+
+                <!-- فلتر المادة -->
+                <div class="flex items-center gap-2">
+                    <label for="subject-filter" class="text-xs font-bold text-slate-500 whitespace-nowrap">تصفية بالمادة:</label>
+                    <select id="subject-filter" onchange="setSubjectFilter(this.value)" class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-48">
+                        <option value="all">جميع المواد (8 مواد)</option>
+                        <option value="الرياضيات">الرياضيات المتقدمة</option>
+                        <option value="الفيزياء">الفيزياء</option>
+                        <option value="الكيمياء">الكيمياء</option>
+                        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                        <option value="اللغة العربية">اللغة العربية</option>
+                        <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option>
+                        <option value="التربية الإسلامية">التربية الإسلامية</option>
+                        <option value="الرياضة المدرسية">الرياضة المدرسية</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- نصيحة استراتيجية سريعة قابلة للطي -->
+        <section class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">💡</span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-amber-900">قاعدة الأولوية حسب ثقل الدرجات</h3>
+                        <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+                            الوحدات ذات الدرجات الأعلى مميزة بعلامة <span class="bg-amber-200/80 text-amber-950 font-bold px-1.5 py-0.5 rounded">أولوية قصوى</span>:
+                            <strong>حساب المثلثات (22)</strong> والتفاضل (19) في الرياضيات، <strong>الوحدة الأولى (22)</strong> والرابعة (18) في الكيمياء، <strong>الأدب والنصوص والحفظ (20 درجة: 8+8+4)</strong> والمطالعة (13) في العربية، <strong>الوحدة الأولى (41 درجة)</strong> في الدراسات، و<strong>التنظيم والإدارة (12 درجة / 40%)</strong> في الرياضة المدرسية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الجدول التفاعلي الرئيسي -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/90 border-b border-slate-200 text-slate-600 text-xs font-extrabold">
+                            <th class="py-3.5 px-4 w-32">التاريخ واليوم</th>
+                            <th class="py-3.5 px-4 min-w-[260px]">الفترة الصباحية</th>
+                            <th class="py-3.5 px-4 min-w-[260px]">الفترة المسائية</th>
+                            <th class="py-3.5 px-4 w-28 text-center">إنجاز اليوم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-body" class="divide-y divide-slate-100 text-sm">
+                        <!-- يتم توليد الصفوف بواسطة JS -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- رسالة في حال عدم وجود نتائج للفلتر -->
+            <div id="empty-state" class="hidden py-12 text-center">
+                <div class="text-3xl mb-2">🎉</div>
+                <p class="text-slate-600 font-bold text-sm">لا توجد مهام مطابقة للتصفية الحالية!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تأكيد تصفير التقدم (بديل آمن لـ confirm) -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl font-bold">!</div>
+            <h3 class="text-base font-extrabold text-slate-900">تصفير جميع المهام؟</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">سيتم إلغاء تحديد جميع المهام المكتملة وإعادة العداد إلى 0%. هل أنت متأكد؟</p>
+            <div class="flex gap-2.5 mt-5">
+                <button onclick="executeReset()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition">نعم، صفّر التقدم</button>
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">إلغاء</button>
+            </div>
+        </div>
     </div>
-    <button class="ghost-btn" id="resetPlanTasksBtn" style="font-size:12px">تصفير مهام الجدول</button>
-   </div>
-   <div class="plan-progress-wrap">
-    <div class="plan-progress-head">
-     <span>نسبة الإنجاز الكلية للخطة:</span>
-     <div>
-      <span id="planCompletedCount" style="color:#c9dde2;margin-left:8px">0 من 54 مهمة مكتملة</span>
-      <strong id="planTotalPct" style="background:#fff;color:#13273a;padding:2px 9px;border-radius:8px">0%</strong>
-     </div>
+
+    <!-- إشعار عائم عند الإنجاز -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-40 flex items-center gap-2">
+        <span class="text-emerald-400">✓</span>
+        <span id="toast-msg">تم حفظ التقدم</span>
     </div>
-    <div class="plan-progress-bar-bg">
-     <div class="plan-progress-bar-fill" id="planProgressBar" style="width:0%"></div>
+
+    <!-- حاوية قصاصات الاحتفال -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- نافذة الاحتفال عند وصول نسبة الإنجاز إلى 100% -->
+    <div id="celebration-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="celebration-card-anim bg-gradient-to-b from-white via-emerald-50/50 to-amber-50/60 rounded-3xl max-w-md w-full p-7 shadow-2xl border-2 border-emerald-300/80 text-center relative overflow-hidden">
+            <div class="trophy-anim text-6xl mb-3 inline-block">🏆</div>
+            <div class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-3.5 py-1 rounded-full mb-2 shadow-xs">
+                إنجاز كامل 100%
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">مبارك عليك إتمام الخطة بالكامل!</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                أنهيت جميع مهام المذاكرة والمراجعة والامتحانات بنجاح وثبات. نتمنى لك أعلى الدرجات والتوفيق الكبير في دبلوم التعليم العام!
+            </p>
+            <div class="mt-4 bg-white/90 border border-emerald-200 rounded-2xl p-3 text-xs font-bold text-emerald-800 flex items-center justify-center gap-2">
+                <span>✨</span>
+                <span>54 / 54 مهمة مكتملة بنجاح</span>
+                <span>✨</span>
+            </div>
+            <div class="flex gap-2.5 mt-6">
+                <button onclick="replayCelebration()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold py-3 rounded-xl transition shadow-sm">
+                    إعادة الاحتفال 🎉
+                </button>
+                <button onclick="closeCelebrationModal()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-3 rounded-xl transition shadow-sm">
+                    رائع، متابعة
+                </button>
+            </div>
+        </div>
     </div>
-   </div>
-  </div>
 
-  <div class="notice">
-   <strong>قاعدة الأولوية حسب ثقل الدرجات:</strong> الوحدات ذات الوزن الأعلى مميزة بعلامة <strong>أولوية قصوى</strong>: حساب المثلثات (22) والتفاضل (19) في الرياضيات، الوحدة الأولى (22) والرابعة (18) في الكيمياء، الأدب والنصوص والحفظ (20 درجة: 8+8+4) والمطالعة (13) في العربية، الوحدة الأولى (41 درجة) في الدراسات، والتنظيم والإدارة (12 درجة / 40%) في الرياضة المدرسية.
-  </div>
+    <script>
+        // بيانات المواد وألوانها
+        const SUBJECTS_CONFIG = {
+            "الرياضيات": { icon: "📐", color: "indigo", badge: "bg-indigo-100 text-indigo-800 border-indigo-200" },
+            "الفيزياء": { icon: "⚡", color: "blue", badge: "bg-blue-100 text-blue-800 border-blue-200" },
+            "الكيمياء": { icon: "⚗️", color: "emerald", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+            "اللغة الإنجليزية": { icon: "🔤", color: "purple", badge: "bg-purple-100 text-purple-800 border-purple-200" },
+            "اللغة العربية": { icon: "📖", color: "amber", badge: "bg-amber-100 text-amber-800 border-amber-200" },
+            "الدراسات الاجتماعية": { icon: "🌍", color: "orange", badge: "bg-orange-100 text-orange-800 border-orange-200" },
+            "التربية الإسلامية": { icon: "☪️", color: "teal", badge: "bg-teal-100 text-teal-800 border-teal-200" },
+            "الرياضة المدرسية": { icon: "⚽", color: "rose", badge: "bg-rose-100 text-rose-800 border-rose-200" }
+        };
 
-  <div class="plan-sub-grid" id="planSubjectsGrid"></div>
+        // بيانات الجدول الموحد الكامل (من 10/12 إلى 18/1)
+        const SCHEDULE_DATA = [
+            // مرحلة إنهاء الوحدات (10 ديسمبر - 27 ديسمبر)
+            {
+                id: "d1", phase: "study", date: "10 / 12", day: "الخميس",
+                slot1: { id: "d1_s1", subject: "الفيزياء", text: "الوحدة الأولى (13 درجة / 18%)", highWeight: false, isExam: false },
+                slot2: { id: "d1_s2", subject: "التربية الإسلامية", text: "المجال الأول: التلاوة والحفظ والقيم (11 درجة)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d2", phase: "study", date: "11 / 12", day: "الجمعة",
+                slot1: { id: "d2_s1", subject: "الفيزياء", text: "الوحدة الثانية (13 درجة / 19%)", highWeight: false, isExam: false },
+                slot2: { id: "d2_s2", subject: "الرياضة المدرسية", text: "الإعداد البدني (6 درجات: 3+3) + مسابقات الميدان (6 درجات: 3+3)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d3", phase: "study", date: "12 / 12", day: "السبت",
+                slot1: { id: "d3_s1", subject: "الكيمياء", text: "الوحدة الأولى (22 درجة / 32%)", highWeight: true, isExam: false },
+                slot2: { id: "d3_s2", subject: "الدراسات الاجتماعية", text: "عُمان في عصر اليعاربة: حضارة وتراث (14 درجة / 21%)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d4", phase: "study", date: "13 / 12", day: "الأحد",
+                slot1: { id: "d4_s1", subject: "الرياضيات", text: "القياس الدائري (13 درجة / 19%)", highWeight: false, isExam: false },
+                slot2: { id: "d4_s2", subject: "اللغة العربية", text: "المطالعة (13 درجة مقالية)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d5", phase: "study", date: "14 / 12", day: "الاثنين",
+                slot1: { id: "d5_s1", subject: "الفيزياء", text: "الوحدة الثالثة (16 درجة / 23%)", highWeight: true, isExam: false },
+                slot2: { id: "d5_s2", subject: "اللغة الإنجليزية", text: "Listening 1 (7 marks) + Listening 2 (8 marks)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d6", phase: "study", date: "15 / 12", day: "الثلاثاء",
+                slot1: { id: "d6_s1", subject: "الكيمياء", text: "الوحدة الثانية (17 درجة / 24%)", highWeight: true, isExam: false },
+                slot2: { id: "d6_s2", subject: "الرياضة المدرسية", text: "كرة القدم - تمرينات فنية (6 درجات: 2 موضوعي + 4 مقالي)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d7", phase: "study", date: "16 / 12", day: "الأربعاء",
+                slot1: { id: "d7_s1", subject: "الرياضيات", text: "مقدمة في النهايات والاتصال (16 درجة / 23%)", highWeight: false, isExam: false },
+                slot2: { id: "d7_s2", subject: "الدراسات الاجتماعية", text: "عُمان في عصر الدولة: قوة وازدهار (13 درجة / 18%)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d8", phase: "study", date: "17 / 12", day: "الخميس",
+                slot1: { id: "d8_s1", subject: "الفيزياء", text: "الوحدة الرابعة (12 درجة / 17%)", highWeight: false, isExam: false },
+                slot2: { id: "d8_s2", subject: "التربية الإسلامية", text: "المجال الثاني: المهارات العقلية والقيم (20 درجة: 4+4+6+6)", highWeight: true, isExam: false }
+            },
+            {
+                id: "d9", phase: "study", date: "18 / 12", day: "الجمعة",
+                slot1: { id: "d9_s1", subject: "الكيمياء", text: "الوحدة الثالثة (13 درجة / 19%)", highWeight: false, isExam: false },
+                slot2: { id: "d9_s2", subject: "اللغة الإنجليزية", text: "Grammar (5 marks) + Vocabulary (5 marks)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d10", phase: "study", date: "19 / 12", day: "السبت",
+                slot1: { id: "d10_s1", subject: "الرياضيات", text: "حساب المثلثات (22 درجة / 31%)", highWeight: true, isExam: false },
+                slot2: { id: "d10_s2", subject: "اللغة العربية", text: "الأدب والنصوص: النصان الأدبيان (16 درجة: 8 + 8)", highWeight: true, isExam: false }
+            },
+            {
+                id: "d11", phase: "study", date: "20 / 12", day: "الأحد",
+                slot1: { id: "d11_s1", subject: "الفيزياء", text: "الوحدة الخامسة (16 درجة / 23%)", highWeight: true, isExam: false },
+                slot2: { id: "d11_s2", subject: "الدراسات الاجتماعية", text: "عُمان في عهد البوسعيد: الدولة والمجتمع (14 درجة / 21%)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d12", phase: "study", date: "21 / 12", day: "الاثنين",
+                slot1: { id: "d12_s1", subject: "الكيمياء", text: "الوحدة الرابعة (18 درجة / 25%)", highWeight: true, isExam: false },
+                slot2: { id: "d12_s2", subject: "الرياضة المدرسية", text: "التنظيم والإدارة (12 درجة / 40%: 4 موضوعي + 8 مقالي)", highWeight: true, isExam: false }
+            },
+            {
+                id: "d13", phase: "study", date: "22 / 12", day: "الثلاثاء",
+                slot1: { id: "d13_s1", subject: "الرياضيات", text: "التفاضل (19 درجة / 27%)", highWeight: true, isExam: false },
+                slot2: { id: "d13_s2", subject: "التربية الإسلامية", text: "المجال الثالث: المهارات العقلية والقيم (10 درجات)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d14", phase: "study", date: "23 / 12", day: "الأربعاء",
+                slot1: { id: "d14_s1", subject: "اللغة الإنجليزية", text: "Reading 1 (7 marks) + Reading 2 (8 marks)", highWeight: false, isExam: false },
+                slot2: { id: "d14_s2", subject: "الدراسات الاجتماعية", text: "البيئة: نعمة علينا (7 درجات) + البيئة العمانية (11 درجة)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d15", phase: "study", date: "24 / 12", day: "الخميس",
+                slot1: { id: "d15_s1", subject: "اللغة العربية", text: "سؤال الحفظ (4 درجات) + التطبيقات اللغوية والنحو والبلاغة", highWeight: false, isExam: false },
+                slot2: { id: "d15_s2", subject: "التربية الإسلامية", text: "المجال الرابع (9 درجات) + المجال الخامس (20 درجة)", highWeight: true, isExam: false }
+            },
+            {
+                id: "d16", phase: "study", date: "25 / 12", day: "الجمعة",
+                slot1: { id: "d16_s1", subject: "اللغة الإنجليزية", text: "Reading 3 (10) + Writing 1 (10) + Writing 2 (10)", highWeight: true, isExam: false },
+                slot2: { id: "d16_s2", subject: "الدراسات الاجتماعية", text: "قضايا بيئية وتحديات عالمية (11 درجة / 15%) + مراجعة", highWeight: false, isExam: false }
+            },
+            {
+                id: "d17", phase: "study", date: "26 / 12", day: "السبت",
+                slot1: { id: "d17_s1", subject: "الفيزياء", text: "مراجعة الفيزياء (70 درجة: AO1 24 + AO2 46) والكيمياء (70)", highWeight: false, isExam: false },
+                slot2: { id: "d17_s2", subject: "الرياضة المدرسية", text: "مراجعة شاملة (30 درجة: 12 موضوعي + 18 مقالي)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d18", phase: "study", date: "27 / 12", day: "الأحد",
+                slot1: { id: "d18_s1", subject: "الرياضيات", text: "مراجعة القياس الدائري (13) + النهايات والاتصال (16)", highWeight: false, isExam: false },
+                slot2: { id: "d18_s2", subject: "التربية الإسلامية", text: "تثبيت التلاوة والحفظ (11) والمجالات الخمسة (70 درجة)", highWeight: false, isExam: false }
+            },
 
-  <div class="card" style="margin-bottom:16px;padding:15px">
-   <div class="plan-filters">
-    <div class="plan-phase-btns">
-     <button class="plan-phase-btn active" data-plan-phase="all">الجدول الكامل (27 فترة)</button>
-     <button class="plan-phase-btn" data-plan-phase="study">إنهاء الوحدات (10 - 27 ديسمبر)</button>
-     <button class="plan-phase-btn" data-plan-phase="exams">المراجعة والامتحانات (28 ديسمبر - 18 يناير)</button>
-     <button class="plan-phase-btn" data-plan-phase="pending">المتبقية فقط</button>
-    </div>
-    <select class="filter" id="planSubjectFilter">
-     <option value="all">جميع المواد (8 مواد)</option>
-     <option value="الرياضيات">الرياضيات المتقدمة</option>
-     <option value="الفيزياء">الفيزياء</option>
-     <option value="الكيمياء">الكيمياء</option>
-     <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-     <option value="اللغة العربية">اللغة العربية</option>
-     <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option>
-     <option value="التربية الإسلامية">التربية الإسلامية</option>
-     <option value="الرياضة المدرسية">الرياضة المدرسية</option>
-    </select>
-   </div>
-   <div class="schedule-table-wrap">
-    <table class="schedule-table">
-     <thead>
-      <tr>
-       <th style="width:130px">التاريخ واليوم</th>
-       <th>الفترة الصباحية</th>
-       <th>الفترة المسائية</th>
-       <th style="width:100px;text-align:center">إنجاز اليوم</th>
-      </tr>
-     </thead>
-     <tbody id="planScheduleBody"></tbody>
-    </table>
-   </div>
-   <div id="planEmptyState" class="empty hidden">لا توجد مهام مطابقة للتصفية الحالية!</div>
-  </div>
- </section>
+            // مرحلة المراجعة النهائية والامتحانات (28 ديسمبر - 18 يناير)
+            {
+                id: "d19", phase: "exams", date: "28 / 12", day: "الاثنين",
+                slot1: { id: "d19_s1", subject: "الرياضيات", text: "مراجعة (حساب المثلثات 22 + التفاضل 19) وحل أسئلة", highWeight: true, isExam: false },
+                slot2: { id: "d19_s2", subject: "الرياضة المدرسية", text: "مراجعة نهائية (التنظيم والإدارة 12 + بقية الوحدات 18)", highWeight: true, isExam: false }
+            },
+            {
+                id: "d20", phase: "exams", date: "29 / 12", day: "الثلاثاء",
+                slot1: { id: "d20_s1", subject: "الرياضة المدرسية", text: "امتحان الرياضة المدرسية (10:30 – 12:30) • 30 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d20_s2", subject: "الرياضيات", text: "مراجعة (القياس الدائري 13 + النهايات والاتصال 16)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d21", phase: "exams", date: "30 / 12", day: "الأربعاء",
+                slot1: { id: "d21_s1", subject: "الرياضيات", text: "مراجعة نهائية: تثبيت القوانين (70 درجة: AO1 35 + AO2 35)", highWeight: false, isExam: false },
+                slot2: { id: "d21_s2", subject: "الرياضيات", text: "حل نماذج سابقة والنوم مبكراً استعداداً للغد", highWeight: false, isExam: false }
+            },
+            {
+                id: "d22", phase: "exams", date: "31/12 – 2/1", day: "الخميس – السبت",
+                slot1: { id: "d22_s1", subject: "الرياضيات", text: "امتحان الرياضيات المتقدمة (الخميس 31/12) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d22_s2", subject: "اللغة العربية", text: "مراجعة (المطالعة 13 + الأدب والنصوص 20: 8+8+4 + التطبيقات)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d23", phase: "exams", date: "3/1 – 5/1", day: "الأحد – الثلاثاء",
+                slot1: { id: "d23_s1", subject: "اللغة العربية", text: "امتحان اللغة العربية (الأحد 3/1) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d23_s2", subject: "الدراسات الاجتماعية", text: "مراجعة الوحدة 1 (41 درجة) والوحدة 2 (29 درجة) = 70 درجة", highWeight: false, isExam: false }
+            },
+            {
+                id: "d24", phase: "exams", date: "6/1 – 9/1", day: "الأربعاء – السبت",
+                slot1: { id: "d24_s1", subject: "الدراسات الاجتماعية", text: "امتحان الدراسات الاجتماعية (الأربعاء 6/1) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d24_s2", subject: "الفيزياء", text: "مراجعة الوحدات 1–5 (13+13+16+12+16 = 70 درجة)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d25", phase: "exams", date: "10/1 – 11/1", day: "الأحد – الاثنين",
+                slot1: { id: "d25_s1", subject: "الفيزياء", text: "امتحان الفيزياء (الأحد 10/1) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d25_s2", subject: "اللغة الإنجليزية", text: "مراجعة (LST 15 + GRM/VCB 10 + RDG 25 + WRT 20 = 70 درجة)", highWeight: false, isExam: false }
+            },
+            {
+                id: "d26", phase: "exams", date: "12/1 – 16/1", day: "الثلاثاء – السبت",
+                slot1: { id: "d26_s1", subject: "اللغة الإنجليزية", text: "امتحان اللغة الإنجليزية (الثلاثاء 12/1) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d26_s2", subject: "الكيمياء", text: "مراجعة الكيمياء (22+17+13+18 = 70 درجة) + مراجعة يومية للإسلامية", highWeight: false, isExam: false }
+            },
+            {
+                id: "d27", phase: "exams", date: "17/1 – 18/1", day: "الأحد – الاثنين",
+                slot1: { id: "d27_s1", subject: "الكيمياء", text: "امتحان الكيمياء (الأحد 17/1) • 70 درجة", highWeight: false, isExam: true },
+                slot2: { id: "d27_s2", subject: "التربية الإسلامية", text: "مراجعة شاملة للمجالات الخمسة (11+20+10+9+20 = 70 درجة) لامتحان 18/1", highWeight: false, isExam: true }
+            }
+        ];
 
- <section class="page" id="page-subjects">
-  <div class="section-head"><div><h2>المواد والوحدات الدراسية</h2><p>اختر مادة لعرض وحداتها وتحديث حالة المراجعة</p></div></div>
-  <div class="toolbar"><input class="search" id="subjectSearch" placeholder="ابحث عن مادة..."><select class="filter" id="subjectFilter"><option value="all">كل الحالات</option><option value="todo">لم تبدأ</option><option value="review">قيد المراجعة</option><option value="done">مكتملة</option></select></div>
-  <div class="grid subject-cards" id="subjectCards"></div>
- </section>
+        // حالة التطبيق
+        let completedTasks = JSON.parse(localStorage.getItem('oman_diploma_progress_2026')) || {};
+        let currentPhase = 'all';
+        let currentSubject = 'all';
+        let hasCelebrated100 = false;
 
- <section class="page" id="page-subject-detail">
-  <div class="detail-head"><button class="back-btn" id="backSubjects">→ رجوع</button><div id="detailIcon" class="subject-icon">📘</div><div><h2 id="detailTitle">المادة</h2><p id="detailSub">الوحدات الدراسية</p></div></div>
-  <div class="grid detail-layout"><div class="card"><div class="section-head"><div><h2>الوحدات والدروس</h2><p>حدّث حالة كل وحدة حسب تقدمك</p></div></div><div class="unit-list" id="unitList"></div></div>
-  <div class="card"><div class="section-head"><div><h2>ملخص المادة</h2><p>مؤشرات تقدمك الحالية</p></div></div><div class="mini-stat"><span>نسبة الإنجاز</span><b id="detailPct">0%</b></div><div class="mini-stat"><span>الوحدات المكتملة</span><b id="detailDone">0</b></div><div class="mini-stat"><span>عدد الوحدات</span><b id="detailTotal">0</b></div><div class="mini-stat"><span>الدرجة النهائية</span><b id="detailFullMark">70 درجة</b></div><div class="mini-stat"><span>وقت المذاكرة</span><b id="detailTime">0 د</b></div><button class="primary-btn" style="width:100%;margin-top:17px" id="detailStudy">ابدأ جلسة لهذه المادة</button></div></div>
- </section>
+        // إطلاق أنيميشن الاحتفال بالقصاصات والبطاقة عند 100%
+        function triggerCelebration(force = false) {
+            if (!force && hasCelebrated100) return;
+            hasCelebrated100 = true;
 
- <section class="page" id="page-grades">
-  <div class="section-head"><div><h2>توزيع الدرجات</h2><p>أدخل درجاتك المتوقعة أو المحققة لمتابعة مستواك</p></div></div>
-  <div class="notice">الدرجات والوحدات المعروضة مطابقة لوثائق مواصفات الورقة الامتحانية الرسمية (70 درجة لكل مادة، و30 درجة للرياضة المدرسية).</div>
-  <div class="grid grade-grid"><div class="card"><div class="section-head"><div><h2>درجاتك حسب المادة</h2><p>الدرجة من 70 لكل مادة (و30 للرياضة)</p></div></div><div id="gradeInputs"></div></div><div class="card"><div class="section-head"><div><h2>ملخص الدرجات</h2><p>النسبة المئوية للدرجات المدخلة</p></div></div><div class="grade-total"><div><small class="muted">متوسط نسبتك في المواد المدخلة</small><div class="small">محسوب حسب الدرجة العظمى لكل مادة</div></div><strong id="gradeAverage">—</strong></div><div id="gradeSummary" style="margin-top:12px"></div><p class="small muted" style="line-height:1.8">هذه حاسبة متابعة شخصية وليست توقعًا رسميًا للنتيجة. أدخل الدرجات التي تريد قياسها.</p></div></div>
- </section>
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
 
- <section class="page" id="page-timer">
-  <div class="section-head"><div><h2>المؤقت والتركيز</h2><p>اختر المادة والوحدة، ثم ابدأ تسجيل وقتك</p></div></div>
-  <div class="grid timer-page-grid"><div class="card timer-center">
-   <div class="timer-mode">
-    <button class="mode-btn active" data-mode="pomodoro">تركيز مخصص</button>
-    <button class="mode-btn" data-mode="short">استراحة 5 دقائق</button>
-    <button class="mode-btn" data-mode="countup">عد تصاعدي</button>
-   </div>
-   <div id="customMinsContainer" style="margin-top:12px">
-    <div class="custom-mins-box">
-     <span>مدة التركيز:</span>
-     <input type="number" id="customFocusMins" value="25" min="1" max="180">
-     <span>دقيقة</span>
-    </div>
-   </div>
-   <div class="big-timer" id="mainTimer">25:00</div><div class="timer-caption" id="timerCaption">الوقت المتبقي لجلسة التركيز</div><div class="timer-controls"><button class="primary-btn" id="mainStart">ابدأ</button><button class="ghost-btn" id="mainReset">إعادة ضبط</button></div><div class="focus-select"><select id="timerSubject"></select><select id="timerUnit"></select></div><div class="small muted" style="margin-top:14px">يُسجّل الوقت تلقائيًا أثناء الجلسة.</div></div>
-  <div class="card"><div class="section-head"><div><h2>سجل المذاكرة</h2><p>الوقت الذي أنجزته في كل مادة</p></div></div><div id="studyLog"></div><div class="grade-total"><div><small class="muted">إجمالي وقت الدراسة</small></div><strong id="logTotal">0 د</strong></div></div></div>
- </section>
+            const colors = ['#10b981', '#f59e0b', '#6366f1', '#ec4899', '#06b6d4', '#ef4444'];
+            const shapes = ['rounded-xs', 'rounded-full', 'rounded-sm'];
+            const totalPieces = 75;
 
- <section class="page" id="page-resources">
-  <div class="section-head"><div><h2>الملخصات والاختبارات السابقة</h2><p>مكتبة المراجعة والتدريب المرتبطة بخطتك</p></div></div>
-  <div class="notice">رابط Google Drive المرفق يفتح مجلد المكتبة. تأكد من أن صلاحية مشاركة الملفات تسمح للطلاب بعرضها.</div>
-  <div class="grid resource-grid">
-   <div class="card resource-card"><div class="resource-icon">📚</div><div><h3>مكتبة الملخصات</h3><p>ملخصات ومراجعات المواد والوحدات.</p><a href="https://drive.google.com/drive/folders/12UkZJs73JD_5jE31cynohLtWHR9U_Ude?usp=drive_link" target="_blank" rel="noopener">فتح مكتبة Google Drive ↗</a></div></div>
-   <div class="card resource-card"><div class="resource-icon">📝</div><div><h3>الاختبارات السابقة</h3><p>نماذج سابقة وتدريبات للاستعداد للاختبار.</p><a href="https://drive.google.com/drive/folders/12UkZJs73JD_5jE31cynohLtWHR9U_Ude?usp=drive_link" target="_blank" rel="noopener">عرض النماذج ↗</a></div></div>
-   <div class="card resource-card"><div class="resource-icon">⏱️</div><div><h3>حل الاختبار بالمؤقت</h3><p>استخدم المؤقت أثناء حل أي نموذج وسجّل وقتك.</p><a href="#" data-goto="timer">الانتقال إلى المؤقت ↗</a></div></div>
-  </div>
-  <div class="card" style="margin-top:18px"><div class="section-head"><div><h2>ربط الموارد بالوحدات</h2><p>اختر المادة والوحدة ثم افتح مكتبة المراجعة</p></div></div><div class="toolbar"><select class="filter" id="resourceSubject"></select><select class="filter" id="resourceUnit"></select><a class="primary-btn" style="text-decoration:none" href="https://drive.google.com/drive/folders/12UkZJs73JD_5jE31cynohLtWHR9U_Ude?usp=drive_link" target="_blank" rel="noopener">فتح موارد الوحدة</a></div></div>
- </section>
+            for (let i = 0; i < totalPieces; i++) {
+                const piece = document.createElement('div');
+                const size = Math.floor(Math.random() * 9) + 7;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                const leftPos = Math.random() * 100;
+                const duration = (Math.random() * 2.2) + 2.2;
+                const delay = Math.random() * 0.8;
 
- <section class="page" id="page-settings">
-  <div class="section-head"><div><h2>الإعدادات والبيانات</h2><p>خصص حسابك واحتفظ بنسخة من تقدمك</p></div></div>
-  <div class="grid settings-grid"><div class="card"><h2 style="font:600 16px 'Readex Pro'">الملف الشخصي</h2><div class="field"><label>اسم الطالب</label><input id="nameInput" placeholder="اكتب اسمك"></div><div class="field"><label>هدفك الدراسي</label><input id="goalInput" placeholder="مثال: إكمال مراجعة جميع الوحدات"></div><button class="primary-btn" id="saveProfile">حفظ التعديلات</button></div>
-  <div class="card"><h2 style="font:600 16px 'Readex Pro'">النسخ الاحتياطي</h2><p class="small muted" style="line-height:1.9">صدّر بياناتك للاحتفاظ بنسخة احتياطية، أو استورد نسخة سابقة لاستعادة تقدمك على هذا الجهاز.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:15px 0"><button class="primary-btn" id="exportData">تصدير بياناتي</button><button class="secondary-btn" id="importBtn">استيراد نسخة</button><input type="file" id="importFile" accept="application/json" class="hidden"></div><button class="secondary-btn" id="resetData" style="color:#b84e4e">إعادة ضبط بيانات التقدم</button></div>
-  <div class="card"><h2 style="font:600 16px 'Readex Pro'">حالة التخزين</h2><div class="mini-stat"><span>طريقة الحفظ الحالية</span><b>على هذا الجهاز</b></div><div class="mini-stat"><span>الحفظ التلقائي</span><b style="color:#34836e">مفعّل</b></div><div class="mini-stat"><span>آخر تحديث</span><b id="lastSaved">—</b></div><p class="small muted" style="line-height:1.9">هذه النسخة تحفظ البيانات محليًا في المتصفح وتدمج الجدول التفاعلي والمؤقت مع مواصفات الدرجات الرسمية.</p></div>
-  <div class="card"><h2 style="font:600 16px 'Readex Pro'">معلومات المنصة</h2><div class="mini-stat"><span>المرحلة</span><b>الصف الثاني عشر</b></div><div class="mini-stat"><span>الفصل</span><b>الفصل الدراسي الأول</b></div><div class="mini-stat"><span>الدرجة النهائية للاختبار</span><b>70 درجة (والرياضة 30)</b></div><div class="mini-stat"><span>الإصدار</span><b>2.0 المدمج</b></div></div></div>
- </section>
-</main>
-</div>
-<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>⌂</span><span class="nav-text">الرئيسية</span></button><button data-page="plan"><span>📅</span>الجدول</button><button data-page="subjects"><span>▦</span>المواد</button><button data-page="timer"><span>◷</span>المؤقت</button><button data-page="grades"><span>◈</span>الدرجات</button></nav>
-<div class="modal-backdrop" id="welcomeModal"><div class="modal"><h2>أهلًا بك في مَساري ✨</h2><p>ابدأ بتنظيم مراجعتك، وتابع تقدمك في مواد الصف الثاني عشر خطوة بخطوة مع الجدول التفاعلي المدمج.</p><div class="field"><label>ما الاسم الذي تود ظهوره؟</label><input id="welcomeName" placeholder="اسم الطالب"></div><div class="modal-actions"><button class="primary-btn" id="welcomeSave">ابدأ رحلتك</button><button class="secondary-btn" id="welcomeSkip">لاحقًا</button></div></div></div>
+                piece.className = `confetti-piece ${shape}`;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * (Math.random() > 0.5 ? 1.4 : 1)}px`;
+                piece.style.backgroundColor = color;
+                piece.style.left = `${leftPos}%`;
+                piece.style.animationDuration = `${duration}s`;
+                piece.style.animationDelay = `${delay}s`;
 
-<!-- حاوية القصاصات ونافذة الاحتفال عند 100% -->
-<div id="confettiContainer" style="position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden"></div>
-<div class="modal-backdrop" id="celebrationModal" style="z-index:80">
- <div class="modal celebration-card">
-  <div class="trophy-bounce">🏆</div>
-  <div style="margin:8px 0"><span style="background:#34836e;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px">إنجاز كامل 100%</span></div>
-  <h2>مبارك عليك إتمام الخطة بالكامل!</h2>
-  <p>أنهيت جميع مهام المذاكرة والمراجعة والامتحانات بنجاح وثبات. نتمنى لك أعلى الدرجات والتوفيق الكبير في دبلوم التعليم العام!</p>
-  <div style="background:#fff;border:1px solid #cde8dd;border-radius:12px;padding:10px;font-size:12px;font-weight:700;color:#286d5b;margin:12px 0">✨ 54 / 54 مهمة مكتملة بنجاح ✨</div>
-  <div class="modal-actions" style="justify-content:center">
-   <button class="secondary-btn" id="replayCelebrationBtn" style="background:#fef0c7;color:#8a5a00;font-weight:700">إعادة الاحتفال 🎉</button>
-   <button class="primary-btn" id="closeCelebrationBtn">رائع، متابعة</button>
-  </div>
- </div>
-</div>
+                container.appendChild(piece);
+            }
 
-<div class="toast" id="toast"></div>
-<script>
-const DRIVE='https://drive.google.com/drive/folders/12UkZJs73JD_5jE31cynohLtWHR9U_Ude?usp=drive_link';
-// المواد محدثة بالدرجات الدقيقة حسب وثائق مواصفات الورقة الامتحانية
-const subjects=[
-{id:'math',name:'الرياضيات',icon:'📐',color:'#e8efff',maxGrade:70,units:[['القياس الدائري',13],['حساب المثلثات',22],['مقدمة في النهايات والاتصال',16],['التفاضل',19]]},
-{id:'chem',name:'الكيمياء',icon:'⚗️',color:'#e5f4ef',maxGrade:70,units:[['الوحدة الأولى',22],['الوحدة الثانية',17],['الوحدة الثالثة',13],['الوحدة الرابعة',18]]},
-{id:'physics',name:'الفيزياء',icon:'⚡',color:'#fff1df',maxGrade:70,units:[['الوحدة الأولى',13],['الوحدة الثانية',13],['الوحدة الثالثة',16],['الوحدة الرابعة',12],['الوحدة الخامسة',16]]},
-{id:'english',name:'اللغة الإنجليزية',icon:'🔤',color:'#f0eaff',maxGrade:70,units:[['Listening 1',7],['Listening 2',8],['Grammar',5],['Vocabulary',5],['Reading 1',7],['Reading 2',8],['Reading 3',10],['Writing 1',10],['Writing 2',10]]},
-{id:'arabic',name:'اللغة العربية',icon:'📖',color:'#fbe9ed',maxGrade:70,units:[['المطالعة',13],['الأدب والنصوص (النصان الأدبيان)',16],['النصوص والحفظ',4],['التطبيقات اللغوية والنحو والبلاغة',37]]},
-{id:'social',name:'الدراسات الاجتماعية',icon:'🌍',color:'#e8f2e3',maxGrade:70,units:[['عُمان في عصر اليعاربة: حضارة وتراث',14],['عُمان في عصر الدولة: قوة وازدهار',13],['عُمان في عهد البوسعيد: الدولة والمجتمع',14],['البيئة: نعمة علينا وواجب وطني',7],['البيئة العمانية: حماية واستدامة',11],['قضايا بيئية وتحديات عالمية',11]]},
-{id:'islamic',name:'التربية الإسلامية',icon:'☪️',color:'#e7f2f2',maxGrade:70,units:[['المجال الأول: التلاوة والحفظ والقيم',11],['المجال الثاني: المهارات العقلية والقيم',20],['المجال الثالث: المهارات العقلية والقيم',10],['المجال الرابع: المهارات العقلية والقيم',9],['المجال الخامس: المهارات العقلية والقيم',20]]},
-{id:'sports',name:'الرياضة المدرسية',icon:'🏅',color:'#fff0e8',maxGrade:30,units:[['الإعداد البدني',6],['مسابقات الميدان',6],['كرة القدم - تمرينات فنية',6],['التنظيم والإدارة',12]]}
-];
+            document.getElementById('celebration-modal').classList.remove('hidden');
 
-// المواعيد الافتراضية من الجدول الوزاري الرسمي
-const DEFAULT_EXAMS={
- sports:{enabled:true,hidden:false,date:'2026-12-29',time:'10:30'},
- math:{enabled:true,hidden:false,date:'2026-12-31',time:'08:00'},
- arabic:{enabled:true,hidden:false,date:'2027-01-03',time:'08:00'},
- social:{enabled:true,hidden:false,date:'2027-01-06',time:'08:00'},
- physics:{enabled:true,hidden:false,date:'2027-01-10',time:'08:00'},
- english:{enabled:true,hidden:false,date:'2027-01-12',time:'08:00'},
- chem:{enabled:true,hidden:false,date:'2027-01-17',time:'08:00'},
- islamic:{enabled:true,hidden:false,date:'2027-01-18',time:'08:00'}
-};
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5200);
+        }
 
-// بيانات الجدول الدراسي التفاعلي المدمج (الفترة الصباحية والفترة المسائية)
-const PLAN_SUBJECT_ICONS={
- "الرياضيات":"📐","الفيزياء":"⚡","الكيمياء":"⚗️","اللغة الإنجليزية":"🔤",
- "اللغة العربية":"📖","الدراسات الاجتماعية":"🌍","التربية الإسلامية":"☪️","الرياضة المدرسية":"🏅"
-};
-const SCHEDULE_DATA=[
- {id:"d1",phase:"study",date:"10 / 12",day:"الخميس",slot1:{id:"d1_s1",subject:"الفيزياء",text:"الوحدة الأولى (13 درجة / 18%)",highWeight:false,isExam:false},slot2:{id:"d1_s2",subject:"التربية الإسلامية",text:"المجال الأول: التلاوة والحفظ والقيم (11 درجة)",highWeight:false,isExam:false}},
- {id:"d2",phase:"study",date:"11 / 12",day:"الجمعة",slot1:{id:"d2_s1",subject:"الفيزياء",text:"الوحدة الثانية (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d2_s2",subject:"الرياضة المدرسية",text:"الإعداد البدني (6 درجات: 3+3) + مسابقات الميدان (6 درجات: 3+3)",highWeight:false,isExam:false}},
- {id:"d3",phase:"study",date:"12 / 12",day:"السبت",slot1:{id:"d3_s1",subject:"الكيمياء",text:"الوحدة الأولى (22 درجة / 32%)",highWeight:true,isExam:false},slot2:{id:"d3_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عصر اليعاربة: حضارة وتراث (14 درجة / 21%)",highWeight:false,isExam:false}},
- {id:"d4",phase:"study",date:"13 / 12",day:"الأحد",slot1:{id:"d4_s1",subject:"الرياضيات",text:"القياس الدائري (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d4_s2",subject:"اللغة العربية",text:"المطالعة (13 درجة مقالية)",highWeight:false,isExam:false}},
- {id:"d5",phase:"study",date:"14 / 12",day:"الاثنين",slot1:{id:"d5_s1",subject:"الفيزياء",text:"الوحدة الثالثة (16 درجة / 23%)",highWeight:true,isExam:false},slot2:{id:"d5_s2",subject:"اللغة الإنجليزية",text:"Listening 1 (7 marks) + Listening 2 (8 marks)",highWeight:false,isExam:false}},
- {id:"d6",phase:"study",date:"15 / 12",day:"الثلاثاء",slot1:{id:"d6_s1",subject:"الكيمياء",text:"الوحدة الثانية (17 درجة / 24%)",highWeight:true,isExam:false},slot2:{id:"d6_s2",subject:"الرياضة المدرسية",text:"كرة القدم - تمرينات فنية (6 درجات: 2 موضوعي + 4 مقالي)",highWeight:false,isExam:false}},
- {id:"d7",phase:"study",date:"16 / 12",day:"الأربعاء",slot1:{id:"d7_s1",subject:"الرياضيات",text:"مقدمة في النهايات والاتصال (16 درجة / 23%)",highWeight:false,isExam:false},slot2:{id:"d7_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عصر الدولة: قوة وازدهار (13 درجة / 18%)",highWeight:false,isExam:false}},
- {id:"d8",phase:"study",date:"17 / 12",day:"الخميس",slot1:{id:"d8_s1",subject:"الفيزياء",text:"الوحدة الرابعة (12 درجة / 17%)",highWeight:false,isExam:false},slot2:{id:"d8_s2",subject:"التربية الإسلامية",text:"المجال الثاني: المهارات العقلية والقيم (20 درجة: 4+4+6+6)",highWeight:true,isExam:false}},
- {id:"d9",phase:"study",date:"18 / 12",day:"الجمعة",slot1:{id:"d9_s1",subject:"الكيمياء",text:"الوحدة الثالثة (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d9_s2",subject:"اللغة الإنجليزية",text:"Grammar (5 marks) + Vocabulary (5 marks)",highWeight:false,isExam:false}},
- {id:"d10",phase:"study",date:"19 / 12",day:"السبت",slot1:{id:"d10_s1",subject:"الرياضيات",text:"حساب المثلثات (22 درجة / 31%)",highWeight:true,isExam:false},slot2:{id:"d10_s2",subject:"اللغة العربية",text:"الأدب والنصوص: النصان الأدبيان (16 درجة: 8 + 8)",highWeight:true,isExam:false}},
- {id:"d11",phase:"study",date:"20 / 12",day:"الأحد",slot1:{id:"d11_s1",subject:"الفيزياء",text:"الوحدة الخامسة (16 درجة / 23%)",highWeight:true,isExam:false},slot2:{id:"d11_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عهد البوسعيد: الدولة والمجتمع (14 درجة / 21%)",highWeight:false,isExam:false}},
- {id:"d12",phase:"study",date:"21 / 12",day:"الاثنين",slot1:{id:"d12_s1",subject:"الكيمياء",text:"الوحدة الرابعة (18 درجة / 25%)",highWeight:true,isExam:false},slot2:{id:"d12_s2",subject:"الرياضة المدرسية",text:"التنظيم والإدارة (12 درجة / 40%: 4 موضوعي + 8 مقالي)",highWeight:true,isExam:false}},
- {id:"d13",phase:"study",date:"22 / 12",day:"الثلاثاء",slot1:{id:"d13_s1",subject:"الرياضيات",text:"التفاضل (19 درجة / 27%)",highWeight:true,isExam:false},slot2:{id:"d13_s2",subject:"التربية الإسلامية",text:"المجال الثالث: المهارات العقلية والقيم (10 درجات)",highWeight:false,isExam:false}},
- {id:"d14",phase:"study",date:"23 / 12",day:"الأربعاء",slot1:{id:"d14_s1",subject:"اللغة الإنجليزية",text:"Reading 1 (7 marks) + Reading 2 (8 marks)",highWeight:false,isExam:false},slot2:{id:"d14_s2",subject:"الدراسات الاجتماعية",text:"البيئة: نعمة علينا (7 درجات) + البيئة العمانية (11 درجة)",highWeight:false,isExam:false}},
- {id:"d15",phase:"study",date:"24 / 12",day:"الخميس",slot1:{id:"d15_s1",subject:"اللغة العربية",text:"سؤال الحفظ (4 درجات) + التطبيقات اللغوية والنحو والبلاغة",highWeight:false,isExam:false},slot2:{id:"d15_s2",subject:"التربية الإسلامية",text:"المجال الرابع (9 درجات) + المجال الخامس (20 درجة)",highWeight:true,isExam:false}},
- {id:"d16",phase:"study",date:"25 / 12",day:"الجمعة",slot1:{id:"d16_s1",subject:"اللغة الإنجليزية",text:"Reading 3 (10) + Writing 1 (10) + Writing 2 (10)",highWeight:true,isExam:false},slot2:{id:"d16_s2",subject:"الدراسات الاجتماعية",text:"قضايا بيئية وتحديات عالمية (11 درجة / 15%) + مراجعة",highWeight:false,isExam:false}},
- {id:"d17",phase:"study",date:"26 / 12",day:"السبت",slot1:{id:"d17_s1",subject:"الفيزياء",text:"مراجعة الفيزياء (70 درجة: AO1 24 + AO2 46) والكيمياء (70)",highWeight:false,isExam:false},slot2:{id:"d17_s2",subject:"الرياضة المدرسية",text:"مراجعة شاملة (30 درجة: 12 موضوعي + 18 مقالي)",highWeight:false,isExam:false}},
- {id:"d18",phase:"study",date:"27 / 12",day:"الأحد",slot1:{id:"d18_s1",subject:"الرياضيات",text:"مراجعة القياس الدائري (13) + النهايات والاتصال (16)",highWeight:false,isExam:false},slot2:{id:"d18_s2",subject:"التربية الإسلامية",text:"تثبيت التلاوة والحفظ (11) والمجالات الخمسة (70 درجة)",highWeight:false,isExam:false}},
- {id:"d19",phase:"exams",date:"28 / 12",day:"الاثنين",slot1:{id:"d19_s1",subject:"الرياضيات",text:"مراجعة (حساب المثلثات 22 + التفاضل 19) وحل أسئلة",highWeight:true,isExam:false},slot2:{id:"d19_s2",subject:"الرياضة المدرسية",text:"مراجعة نهائية (التنظيم والإدارة 12 + بقية الوحدات 18)",highWeight:true,isExam:false}},
- {id:"d20",phase:"exams",date:"29 / 12",day:"الثلاثاء",slot1:{id:"d20_s1",subject:"الرياضة المدرسية",text:"امتحان الرياضة المدرسية (10:30 – 12:30) • 30 درجة",highWeight:false,isExam:true},slot2:{id:"d20_s2",subject:"الرياضيات",text:"مراجعة (القياس الدائري 13 + النهايات والاتصال 16)",highWeight:false,isExam:false}},
- {id:"d21",phase:"exams",date:"30 / 12",day:"الأربعاء",slot1:{id:"d21_s1",subject:"الرياضيات",text:"مراجعة نهائية: تثبيت القوانين (70 درجة: AO1 35 + AO2 35)",highWeight:false,isExam:false},slot2:{id:"d21_s2",subject:"الرياضيات",text:"حل نماذج سابقة والنوم مبكراً استعداداً للغد",highWeight:false,isExam:false}},
- {id:"d22",phase:"exams",date:"31/12 – 2/1",day:"الخميس – السبت",slot1:{id:"d22_s1",subject:"الرياضيات",text:"امتحان الرياضيات المتقدمة (الخميس 31/12) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d22_s2",subject:"اللغة العربية",text:"مراجعة (المطالعة 13 + الأدب والنصوص 20: 8+8+4 + التطبيقات)",highWeight:false,isExam:false}},
- {id:"d23",phase:"exams",date:"3/1 – 5/1",day:"الأحد – الثلاثاء",slot1:{id:"d23_s1",subject:"اللغة العربية",text:"امتحان اللغة العربية (الأحد 3/1) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d23_s2",subject:"الدراسات الاجتماعية",text:"مراجعة الوحدة 1 (41 درجة) والوحدة 2 (29 درجة) = 70 درجة",highWeight:false,isExam:false}},
- {id:"d24",phase:"exams",date:"6/1 – 9/1",day:"الأربعاء – السبت",slot1:{id:"d24_s1",subject:"الدراسات الاجتماعية",text:"امتحان الدراسات الاجتماعية (الأربعاء 6/1) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d24_s2",subject:"الفيزياء",text:"مراجعة الوحدات 1–5 (13+13+16+12+16 = 70 درجة)",highWeight:false,isExam:false}},
- {id:"d25",phase:"exams",date:"10/1 – 11/1",day:"الأحد – الاثنين",slot1:{id:"d25_s1",subject:"الفيزياء",text:"امتحان الفيزياء (الأحد 10/1) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d25_s2",subject:"اللغة الإنجليزية",text:"مراجعة (LST 15 + GRM/VCB 10 + RDG 25 + WRT 20 = 70 درجة)",highWeight:false,isExam:false}},
- {id:"d26",phase:"exams",date:"12/1 – 16/1",day:"الثلاثاء – السبت",slot1:{id:"d26_s1",subject:"اللغة الإنجليزية",text:"امتحان اللغة الإنجليزية (الثلاثاء 12/1) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d26_s2",subject:"الكيمياء",text:"مراجعة الكيمياء (22+17+13+18 = 70 درجة) + مراجعة يومية للإسلامية",highWeight:false,isExam:false}},
- {id:"d27",phase:"exams",date:"17/1 – 18/1",day:"الأحد – الاثنين",slot1:{id:"d27_s1",subject:"الكيمياء",text:"امتحان الكيمياء (الأحد 17/1) • 70 درجة",highWeight:false,isExam:true},slot2:{id:"d27_s2",subject:"التربية الإسلامية",text:"مراجعة شاملة للمجالات الخمسة (11+20+10+9+20 = 70 درجة) لامتحان 18/1",highWeight:false,isExam:true}}
-];
+        function closeCelebrationModal() {
+            document.getElementById('celebration-modal').classList.add('hidden');
+        }
 
-const defaults={profile:{name:'طالب الصف الثاني عشر',goal:''},units:{},planTasks:{},grades:{},studySeconds:{},sessions:[],activities:[],timerMode:'pomodoro',customFocusMins:25,exams:structuredClone(DEFAULT_EXAMS),unitStudySeconds:{}};
-let state=load();
-function load(){
- try{
-  let x=JSON.parse(localStorage.getItem('masari_v1')||'{}');
-  let mergedExams=structuredClone(DEFAULT_EXAMS);
-  if(x.exams&&Object.keys(x.exams).length)mergedExams={...mergedExams,...x.exams};
-  return {...defaults,...x,profile:{...defaults.profile,...(x.profile||{})},planTasks:{...(x.planTasks||{})},exams:mergedExams};
- }catch(e){return structuredClone(defaults)}
-}
-function save(){localStorage.setItem('masari_v1',JSON.stringify(state));const t=new Date();document.getElementById('saveLabel').textContent='تم الحفظ';document.getElementById('lastSaved').textContent=t.toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});}
-function unitKey(s,i){return s+'_'+i}
-function status(s,i){return state.units[unitKey(s,i)]||'todo'}
-function counts(){let total=0,done=0,review=0;subjects.forEach(s=>s.units.forEach((u,i)=>{total++;if(status(s.id,i)==='done')done++;if(status(s.id,i)==='review')review++}));return{total,done,review,pct:total?Math.round(done/total*100):0}}
-function planCounts(){let total=54,done=0;SCHEDULE_DATA.forEach(r=>{if(state.planTasks[r.slot1.id])done++;if(state.planTasks[r.slot2.id])done++});return{total,done,pct:Math.round(done/total*100)}}
-function totalSeconds(){return Object.values(state.studySeconds).reduce((a,b)=>a+(Number(b)||0),0)}
-function fmtTime(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?`${h} س ${m} د`:`${m} د`}
-function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+        function replayCelebration() {
+            closeCelebrationModal();
+            setTimeout(() => triggerCelebration(true), 120);
+        }
 
-const pageTitles={dashboard:'مرحبًا بك، لنبدأ يومًا مثمرًا',plan:'جدول المذاكرة والامتحانات التفاعلي',subjects:'المواد والوحدات الدراسية',grades:'متابعة الدرجات',timer:'وقت التركيز يبدأ الآن',resources:'مكتبة الملخصات والاختبارات',settings:'إعدادات مساحتك الدراسية','subject-detail':'تفاصيل المادة'};
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('page-'+page);if(el)el.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=pageTitles[page]||pageTitles.dashboard;document.getElementById('sidebar').classList.remove('open');if(typeof closeMobileSidebar==='function')closeMobileSidebar();window.scrollTo({top:0,behavior:'smooth'});if(page==='grades')renderGrades();if(page==='subjects')renderSubjects();if(page==='plan')renderInteractivePlan()}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.goto)}));
-// حالة القائمة الجانبية: حفظ التفضيل على هذا الجهاز + دعم الهاتف ولوحة المفاتيح
-const appShell=document.querySelector('.app');
-const sidebar=document.getElementById('sidebar');
-const sidebarBackdrop=document.getElementById('sidebarBackdrop');
-const desktopToggleBtn=document.getElementById('desktopToggleBtn');
-const sidebarCollapseBtn=document.getElementById('sidebarCollapseBtn');
-const mobileMenuBtn=document.getElementById('menuBtn');
-function isMobileSidebar(){return window.matchMedia('(max-width:780px)').matches}
-function setCollapsedSidebar(collapsed, persist=true){
- appShell.classList.toggle('sidebar-collapsed',!!collapsed);
- const label=collapsed?'توسيع القائمة الجانبية':'طي القائمة الجانبية';
- sidebarCollapseBtn.setAttribute('aria-label',label);
- sidebarCollapseBtn.title=label;
- desktopToggleBtn.setAttribute('aria-label',label);
- desktopToggleBtn.title=label+' (Alt+M)';
- if(persist){try{localStorage.setItem('masari_sidebar_collapsed',collapsed?'1':'0')}catch(e){}}
-}
-function openMobileSidebar(){
- sidebar.classList.add('open');
- sidebarBackdrop.classList.add('show');
- mobileMenuBtn.setAttribute('aria-expanded','true');
- document.body.style.overflow='hidden';
-}
-function closeMobileSidebar(){
- sidebar.classList.remove('open');
- sidebarBackdrop.classList.remove('show');
- mobileMenuBtn.setAttribute('aria-expanded','false');
- document.body.style.overflow='';
-}
-function toggleSidebar(){
- if(isMobileSidebar()){
-  if(sidebar.classList.contains('open'))closeMobileSidebar();else openMobileSidebar();
- }else{
-  setCollapsedSidebar(!appShell.classList.contains('sidebar-collapsed'));
- }
-}
-try{setCollapsedSidebar(localStorage.getItem('masari_sidebar_collapsed')==='1',false)}catch(e){}
-desktopToggleBtn.onclick=toggleSidebar;
-sidebarCollapseBtn.onclick=toggleSidebar;
-mobileMenuBtn.onclick=toggleSidebar;
-sidebarBackdrop.onclick=closeMobileSidebar;
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&sidebar.classList.contains('open'))closeMobileSidebar();
- if(e.altKey&&e.key.toLowerCase()==='m'&&!isMobileSidebar()){e.preventDefault();toggleSidebar()}
-});
-window.addEventListener('resize',()=>{if(!isMobileSidebar())closeMobileSidebar()});
-sidebar.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(isMobileSidebar())closeMobileSidebar()}));
-document.getElementById('todayDate').textContent=new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long'});
+        // حفظ التقدم
+        function saveProgress() {
+            localStorage.setItem('oman_diploma_progress_2026', JSON.stringify(completedTasks));
+        }
 
-function subjectOptions(sel){sel.innerHTML=subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
-function unitOptions(subjectSel,unitSel){let s=subjects.find(x=>x.id===subjectSel.value)||subjects[0];unitSel.innerHTML=s.units.map((u,i)=>`<option value="${i}">${u[0]}</option>`).join('')}
-['dashSubject','timerSubject','resourceSubject'].forEach(id=>subjectOptions(document.getElementById(id)));
-[['dashSubject','dashUnit'],['timerSubject','timerUnit'],['resourceSubject','resourceUnit']].forEach(([a,b])=>{unitOptions(document.getElementById(a),document.getElementById(b));document.getElementById(a).addEventListener('change',()=>unitOptions(document.getElementById(a),document.getElementById(b)))});
+        // تبديل حالة المهمة
+        function toggleTask(taskId) {
+            if (completedTasks[taskId]) {
+                delete completedTasks[taskId];
+                showToast("تم إلغاء تحديد المهمة");
+            } else {
+                completedTasks[taskId] = true;
+                showToast("أحسنت! تم تسجيل إنجاز المهمة");
+            }
+            saveProgress();
+            renderAll();
+        }
 
-// أنيميشن الاحتفال عند الوصول لـ 100%
-let hasCelebrated100=false;
-function triggerCelebration(force=false){
- if(!force&&hasCelebrated100)return;
- hasCelebrated100=true;
- const container=document.getElementById('confettiContainer');
- container.innerHTML='';
- const colors=['#438b78','#d8a84e','#668bd5','#d96b6b','#10b981','#f59e0b'];
- for(let i=0;i<75;i++){
-  const p=document.createElement('div');
-  const size=Math.floor(Math.random()*9)+7;
-  p.className='confetti-piece';
-  p.style.width=size+'px';
-  p.style.height=(size*(Math.random()>0.5?1.4:1))+'px';
-  p.style.borderRadius=Math.random()>0.5?'50%':'3px';
-  p.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
-  p.style.left=(Math.random()*100)+'%';
-  p.style.animationDuration=((Math.random()*2.2)+2.2)+'s';
-  p.style.animationDelay=(Math.random()*0.8)+'s';
-  container.appendChild(p);
- }
- document.getElementById('celebrationModal').classList.add('show');
- setTimeout(()=>{container.innerHTML=''},5200);
-}
-document.getElementById('closeCelebrationBtn').onclick=()=>document.getElementById('celebrationModal').classList.remove('show');
-document.getElementById('replayCelebrationBtn').onclick=()=>{document.getElementById('celebrationModal').classList.remove('show');setTimeout(()=>triggerCelebration(true),120)};
+        // إظهار إشعار سريع
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
 
-// منطق صفحة الجدول التفاعلي المدمجة
-let planPhaseFilter='all';
-let planSubjectFilter='all';
-function togglePlanTask(taskId,labelText){
- if(state.planTasks[taskId]){
-  delete state.planTasks[taskId];
-  toast('تم إلغاء تحديد المهمة');
- }else{
-  state.planTasks[taskId]=true;
-  addActivity('أنجزت: '+labelText);
-  toast('أحسنت! تم تسجيل إنجاز المهمة');
- }
- save();
- renderAll();
-}
-function renderInteractivePlan(){
- const pc=planCounts();
- document.getElementById('planCompletedCount').textContent=`${pc.done} من ${pc.total} مهمة مكتملة`;
- document.getElementById('planTotalPct').textContent=`${pc.pct}%`;
- document.getElementById('planProgressBar').style.width=`${pc.pct}%`;
- if(pc.done===pc.total){triggerCelebration(false)}else{hasCelebrated100=false}
+        // حساب الإحصائيات
+        function updateStats() {
+            let totalTasks = 0;
+            let doneTasks = 0;
+            const subjectStats = {};
 
- // بطاقات المواد في صفحة الجدول
- const subStats={};
- Object.keys(PLAN_SUBJECT_ICONS).forEach(k=>subStats[k]={total:0,done:0});
- SCHEDULE_DATA.forEach(r=>{
-  [r.slot1,r.slot2].forEach(sl=>{
-   if(subStats[sl.subject]){
-    subStats[sl.subject].total++;
-    if(state.planTasks[sl.id])subStats[sl.subject].done++;
-   }
-  });
- });
- const grid=document.getElementById('planSubjectsGrid');
- grid.innerHTML=Object.entries(PLAN_SUBJECT_ICONS).map(([name,ico])=>{
-  const st=subStats[name];
-  const pct=st.total?Math.round(st.done/st.total*100):0;
-  const sel=planSubjectFilter===name?'selected':'';
-  return `<button class="plan-sub-card ${sel}" data-plan-sub="${name}">
-   <div style="display:flex;justify-content:space-between;width:100%"><span>${ico}</span><b style="font-size:12px;color:${pct===100?'#34836e':'var(--ink)'}">${pct}%</b></div>
-   <b style="font-size:12px">${name}</b>
-   <small class="muted" style="font-size:10px">${st.done} / ${st.total} مهام</small>
-   <div class="progress-track" style="width:100%;height:5px;margin-top:3px"><div class="progress-fill" style="width:${pct}%"></div></div>
-  </button>`;
- }).join('');
- grid.querySelectorAll('[data-plan-sub]').forEach(btn=>btn.onclick=()=>{
-  const s=btn.dataset.planSub;
-  planSubjectFilter=(planSubjectFilter===s)?'all':s;
-  document.getElementById('planSubjectFilter').value=planSubjectFilter;
-  renderInteractivePlan();
- });
+            Object.keys(SUBJECTS_CONFIG).forEach(sub => {
+                subjectStats[sub] = { total: 0, done: 0 };
+            });
 
- // صفوف الجدول
- const tbody=document.getElementById('planScheduleBody');
- const empty=document.getElementById('planEmptyState');
- let rowsHtml='';
- let count=0;
+            SCHEDULE_DATA.forEach(row => {
+                [row.slot1, row.slot2].forEach(slot => {
+                    totalTasks++;
+                    if (completedTasks[slot.id]) doneTasks++;
+                    if (subjectStats[slot.subject]) {
+                        subjectStats[slot.subject].total++;
+                        if (completedTasks[slot.id]) subjectStats[slot.subject].done++;
+                    }
+                });
+            });
 
- SCHEDULE_DATA.forEach(row=>{
-  if(planPhaseFilter==='study'&&row.phase!=='study')return;
-  if(planPhaseFilter==='exams'&&row.phase!=='exams')return;
-  const d1=!!state.planTasks[row.slot1.id];
-  const d2=!!state.planTasks[row.slot2.id];
-  if(planPhaseFilter==='pending'&&d1&&d2)return;
-  if(planSubjectFilter!=='all'&&row.slot1.subject!==planSubjectFilter&&row.slot2.subject!==planSubjectFilter)return;
-  count++;
+            const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            document.getElementById('completed-count').textContent = `${doneTasks} من ${totalTasks} مهمة مكتملة`;
+            document.getElementById('total-percentage').textContent = `${pct}%`;
+            const progressBar = document.getElementById('total-progress-bar');
+            progressBar.style.width = `${pct}%`;
 
-  const renderSlot=(slot)=>{
-   const done=!!state.planTasks[slot.id];
-   const dimmed=(planSubjectFilter!=='all'&&slot.subject!==planSubjectFilter)?'dimmed':'';
-   const ico=PLAN_SUBJECT_ICONS[slot.subject]||'📌';
-   return `<div class="slot-card ${done?'done':''} ${slot.isExam?'exam':''} ${dimmed}" data-toggle-plan="${slot.id}" data-plan-label="${slot.subject}: ${slot.text}">
-    <input type="checkbox" ${done?'checked':''} onclick="event.stopPropagation()">
-    <div style="flex:1">
-     <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
-      <span class="slot-badge">${ico} ${slot.subject}</span>
-      ${slot.isExam?'<span class="slot-tag-exam">يوم امتحان</span>':''}
-      ${slot.highWeight?'<span class="slot-tag-priority">أولوية قصوى</span>':''}
-     </div>
-     <div class="slot-text">${slot.text}</div>
-    </div>
-   </div>`;
-  };
+            // إطلاق الاحتفال فور بلوغ 100% من المهام
+            if (totalTasks > 0 && doneTasks === totalTasks) {
+                progressBar.className = 'bg-gradient-to-l from-amber-400 via-emerald-400 to-teal-400 h-full rounded-full transition-all duration-500 animate-pulse';
+                triggerCelebration(false);
+            } else {
+                hasCelebrated100 = false;
+                progressBar.className = 'bg-gradient-to-l from-emerald-400 to-teal-300 h-full rounded-full transition-all duration-500';
+            }
 
-  const dayBadge=(d1&&d2)?'<span style="background:#dff1eb;color:#246553;padding:3px 9px;border-radius:99px;font-weight:700;font-size:11px">✓ مكتمل</span>':((d1||d2)?'<span style="background:#fef0c7;color:#8a5a00;padding:3px 9px;border-radius:99px;font-weight:700;font-size:11px">1 / 2</span>':'<span style="background:#eef1f5;color:#64748b;padding:3px 9px;border-radius:99px;font-weight:600;font-size:11px">0 / 2</span>');
+            // تحديث بطاقات المواد
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = '';
 
-  rowsHtml+=`<tr>
-   <td><strong>${row.date}</strong><div class="small muted">${row.day}</div></td>
-   <td>${renderSlot(row.slot1)}</td>
-   <td>${renderSlot(row.slot2)}</td>
-   <td style="text-align:center;vertical-align:middle">${dayBadge}</td>
-  </tr>`;
- });
+            Object.entries(SUBJECTS_CONFIG).forEach(([subName, cfg]) => {
+                const st = subjectStats[subName];
+                const subPct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+                const isSelected = currentSubject === subName;
 
- tbody.innerHTML=rowsHtml;
- empty.classList.toggle('hidden',count>0);
+                const card = document.createElement('button');
+                card.onclick = () => {
+                    const selectEl = document.getElementById('subject-filter');
+                    if (currentSubject === subName) {
+                        currentSubject = 'all';
+                        selectEl.value = 'all';
+                    } else {
+                        currentSubject = subName;
+                        selectEl.value = subName;
+                    }
+                    renderAll();
+                };
 
- tbody.querySelectorAll('[data-toggle-plan]').forEach(card=>{
-  const handler=()=>togglePlanTask(card.dataset.togglePlan,card.dataset.planLabel);
-  card.onclick=handler;
-  card.querySelector('input').onchange=handler;
- });
-}
+                card.className = `text-right p-2.5 rounded-xl border transition-all flex flex-col justify-between ${
+                    isSelected 
+                    ? 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-500/20 shadow-xs' 
+                    : 'bg-white border-slate-200/80 hover:border-indigo-300 shadow-2xs'
+                }`;
 
-document.querySelectorAll('[data-plan-phase]').forEach(btn=>btn.onclick=()=>{
- planPhaseFilter=btn.dataset.planPhase;
- document.querySelectorAll('[data-plan-phase]').forEach(b=>b.classList.toggle('active',b.dataset.planPhase===planPhaseFilter));
- renderInteractivePlan();
-});
-document.getElementById('planSubjectFilter').onchange=e=>{planSubjectFilter=e.target.value;renderInteractivePlan()};
-document.getElementById('resetPlanTasksBtn').onclick=()=>{
- if(confirm('هل تريد تصفير جميع مهام الجدول التفاعلي؟')){
-  state.planTasks={};
-  hasCelebrated100=false;
-  save();
-  renderAll();
-  toast('تم تصفير مهام الجدول');
- }
-};
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <span class="text-base">${cfg.icon}</span>
+                        <span class="text-[11px] font-extrabold ${subPct === 100 ? 'text-emerald-600' : 'text-slate-600'}">${subPct}%</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-800 truncate w-full" title="${subName}">${subName}</div>
+                    <div class="text-[10px] text-slate-400 font-semibold mt-0.5">${st.done}/${st.total} مهام</div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-300 ${subPct === 100 ? 'bg-emerald-500' : 'bg-indigo-600'}" style="width: ${subPct}%"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
 
-// Exam schedule and adaptive study planner
-const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const todayISO=()=>localISO(new Date());
-function daysUntil(date){if(!date)return null;let a=new Date(todayISO()+'T00:00:00'),b=new Date(date+'T00:00:00');return Math.ceil((b-a)/86400000)}
-function examFor(id){return state.exams[id]||{enabled:false,hidden:false,date:'',time:'08:00'}}
-function timeOptions(selected){
- const values=[];
- for(let h=6;h<=18;h++)for(let m of [0,30]){if(h===18&&m===30)continue;let v=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');let label=new Date(2000,0,1,h,m).toLocaleTimeString('ar-OM',{hour:'numeric',minute:'2-digit'});values.push(`<option value="${v}" ${v===(selected||'08:00')?'selected':''}>${label}</option>`)}
- if(selected&&!values.some(x=>x.includes(`value="${selected}"`)))values.unshift(`<option value="${selected}" selected>${selected}</option>`);
- return values.join('');
-}
-function renderExams(){
- const editor=document.getElementById('examEditor');
- editor.innerHTML=subjects.map(s=>{let e=examFor(s.id),days=e.date?daysUntil(e.date):null;return `<div class="exam-item ${!e.enabled||e.hidden?'exam-muted':''}"><div class="exam-subject"><label><input type="checkbox" data-exam-enabled="${s.id}" ${e.enabled?'checked':''}> <b>${s.icon} ${s.name}</b></label><div class="exam-days">${e.enabled&&!e.hidden&&days!==null?(days<0?'انتهى الموعد':days===0?'الامتحان اليوم':`متبقي ${days} يوم`):'لم يتم تحديد الامتحان'}</div></div><div class="exam-field"><label>تاريخ الامتحان</label><div class="exam-date-tools"><input type="date" aria-label="تاريخ امتحان ${s.name}" data-exam-date="${s.id}" value="${e.date||''}"><select aria-label="اختيار سريع للتاريخ" data-exam-quick="${s.id}"><option value="">اختيار سريع</option><option value="1">غدًا</option><option value="3">بعد 3 أيام</option><option value="7">بعد أسبوع</option><option value="14">بعد أسبوعين</option><option value="30">بعد شهر</option></select></div></div><div class="exam-field"><label>وقت الامتحان</label><select aria-label="وقت امتحان ${s.name}" data-exam-time="${s.id}">${timeOptions(e.time||'08:00')}</select></div><label class="exam-hide"><input type="checkbox" data-exam-hide="${s.id}" ${e.hidden?'checked':''}> إخفاء المادة</label></div>`}).join('');
- editor.querySelectorAll('[data-exam-enabled]').forEach(el=>el.onchange=()=>{let e=examFor(el.dataset.examEnabled);e.enabled=el.checked;state.exams[el.dataset.examEnabled]=e;save();renderExams();renderDashboard()});
- editor.querySelectorAll('[data-exam-date]').forEach(el=>el.onchange=()=>{let e=examFor(el.dataset.examDate);e.date=el.value;e.enabled=!!el.value||e.enabled;state.exams[el.dataset.examDate]=e;save();renderExams();renderDashboard()});
- editor.querySelectorAll('[data-exam-quick]').forEach(el=>el.onchange=()=>{if(!el.value)return;let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+Number(el.value));let e=examFor(el.dataset.examQuick);e.date=localISO(d);e.enabled=true;e.hidden=false;state.exams[el.dataset.examQuick]=e;save();renderExams();renderDashboard();toast('تم تحديد التاريخ بسرعة')});
- editor.querySelectorAll('[data-exam-time]').forEach(el=>el.onchange=()=>{let e=examFor(el.dataset.examTime);e.time=el.value;state.exams[el.dataset.examTime]=e;save();renderExamViews()});
- editor.querySelectorAll('[data-exam-hide]').forEach(el=>el.onchange=()=>{let e=examFor(el.dataset.examHide);e.hidden=el.checked;state.exams[el.dataset.examHide]=e;save();renderExams();renderDashboard()});
- renderExamViews();
-}
-function activeExams(){return subjects.map(s=>({s,e:examFor(s.id)})).filter(x=>x.e.enabled&&!x.e.hidden&&x.e.date&&daysUntil(x.e.date)>=0).sort((a,b)=>(a.e.date+' '+(a.e.time||'')).localeCompare(b.e.date+' '+(b.e.time||'')))}
-function renderExamViews(){
- let upcoming=activeExams()[0],title=document.getElementById('nextExamTitle'),detail=document.getElementById('nextExamDetail'),count=document.getElementById('nextExamCount');
- if(upcoming){let d=daysUntil(upcoming.e.date);title.textContent='الامتحان القادم: '+upcoming.s.name;detail.textContent=new Date(upcoming.e.date+'T00:00:00').toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · الساعة '+(upcoming.e.time||'08:00');count.textContent=d===0?'اليوم':d+' يوم'}else{title.textContent='الامتحان القادم';detail.textContent='اختر المواد وأدخل تواريخ امتحاناتها.';count.textContent='—'}
- let plan=[];const now=todayISO();
- subjects.forEach(s=>{let e=examFor(s.id);if(!e.enabled||e.hidden||!e.date||daysUntil(e.date)<0)return;let due=new Date(e.date+'T00:00:00'),start=new Date(now+'T00:00:00');let days=Math.max(1,Math.ceil((due-start)/86400000));let incomplete=s.units.map((u,i)=>({u,i})).filter(x=>status(s.id,x.i)!=='done');incomplete.forEach((item,k)=>{let offset=Math.min(days-1,Math.floor(k*days/Math.max(1,incomplete.length)));let date=new Date(start);date.setDate(date.getDate()+offset);let key=localISO(date);let day=plan.find(x=>x.date===key);if(!day){day={date:key,tasks:[]};plan.push(day)}day.tasks.push({s,item})})});
- plan.sort((a,b)=>a.date.localeCompare(b.date));let box=document.getElementById('studyPlan');let upcomingDays=plan.filter(x=>x.date>=now).slice(0,5);
- box.innerHTML=upcomingDays.length?upcomingDays.map(day=>`<div class="plan-day"><h4>${new Date(day.date+'T00:00:00').toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long'})}</h4>${day.tasks.map(t=>`<div class="plan-task"><span>${t.s.icon} ${t.s.name} · ${t.item.u[0]}</span><button class="primary-btn" data-start-plan="${t.s.id}" data-unit-plan="${t.item.i}">ابدأ المؤقت</button></div>`).join('')}</div>`).join(''):'<div class="empty">لا توجد وحدات مجدولة حاليًا.</div>';
- box.querySelectorAll('[data-start-plan]').forEach(btn=>btn.onclick=()=>{let sid=btn.dataset.startPlan,ui=btn.dataset.unitPlan;document.getElementById('timerSubject').value=sid;unitOptions(document.getElementById('timerSubject'),document.getElementById('timerUnit'));document.getElementById('timerUnit').value=ui;setMode('pomodoro');go('timer');if(!running)toggleTimer();toast('بدأت جلسة المذاكرة للوحدة المجدولة')});
-}
-function importExamData(text,name){let rows=[];if(name.toLowerCase().endsWith('.json')){let obj=JSON.parse(text);rows=Array.isArray(obj)?obj:(obj.exams||obj.schedule||[])}else{let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean),headers=lines.shift().split(',').map(x=>x.trim().toLowerCase());rows=lines.map(line=>{let c=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,(c[i]||'').trim()]))})}let count=0;rows.forEach(r=>{let raw=String(r.subject||r.name||r.id||'').trim().toLowerCase();let s=subjects.find(x=>x.id.toLowerCase()===raw||x.name.toLowerCase()===raw);if(!s)return;let date=String(r.date||r.exam_date||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;let e=examFor(s.id);e.enabled=true;e.hidden=false;e.date=date;e.time=String(r.time||r.exam_time||'08:00').trim()||'08:00';state.exams[s.id]=e;count++});if(!count)throw new Error('no matching exams');save();renderExams();renderDashboard();toast(`تم استيراد ${count} موعد امتحان`)}
-document.getElementById('openExamSetup').onclick=()=>{document.getElementById('examEditor').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('examEditor').style.outline='2px solid #7ab49f';setTimeout(()=>document.getElementById('examEditor').style.outline='',1200)};
-document.getElementById('importExamBtn').onclick=()=>document.getElementById('examFile').click();
-document.getElementById('examFile').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{importExamData(await f.text(),f.name)}catch(e){toast('تعذر قراءة الجدول. تحقق من صيغة CSV أو JSON.')}ev.target.value=''};
+        // بناء خلية المهمة الواحدة
+        function renderSlotCell(slot) {
+            const isDone = !!completedTasks[slot.id];
+            const cfg = SUBJECTS_CONFIG[slot.subject] || { icon: "📌", badge: "bg-slate-100 text-slate-800 border-slate-200" };
+            const isDimmedBySubject = currentSubject !== 'all' && slot.subject !== currentSubject;
 
-function renderDashboard(){
- let c=counts(),pc=planCounts();
- document.getElementById('overallPct').textContent=pc.pct+'%';
- document.getElementById('completedCount').textContent=`${pc.done} من ${pc.total} مهمة في الجدول`;
- document.getElementById('totalStudy').textContent=fmtTime(totalSeconds());
- document.getElementById('subjectCount').textContent=subjects.length;
- document.getElementById('reviewCount').textContent=c.review;
- document.getElementById('dashboardSubjects').innerHTML=subjects.map(s=>{let d=s.units.filter((u,i)=>status(s.id,i)==='done').length,p=Math.round(d/s.units.length*100),ex=state.exams[s.id],days=ex?.enabled&&!ex.hidden&&ex.date?daysUntil(ex.date):null;return `<div class="subject-row" data-open="${s.id}"><div class="subject-icon" style="background:${s.color}">${s.icon}</div><div><b>${s.name}</b><small>${d} من ${s.units.length} وحدات${days!==null?' · '+(days===0?'امتحان اليوم':days<0?'انتهى الامتحان':'باقي '+days+' يوم'):''}</small></div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><div class="percent">${p}%</div></div>`}).join('');
- document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openSubject(el.dataset.open));
- let acts=state.activities.slice(-4).reverse();document.getElementById('recentActivity').innerHTML=acts.length?acts.map(a=>`<div class="timeline-item"><i class="timeline-dot"></i><div><b>${a.text}</b><small>${a.date}</small></div></div>`).join(''):'<div class="empty">ستظهر أنشطتك هنا عند بدء المذاكرة.</div>';
- let nextTask=null;
- for(let r of SCHEDULE_DATA){
-  if(!state.planTasks[r.slot1.id]){nextTask={date:r.date,period:'الفترة الصباحية',slot:r.slot1};break}
-  if(!state.planTasks[r.slot2.id]){nextTask={date:r.date,period:'الفترة المسائية',slot:r.slot2};break}
- }
- document.getElementById('nextStep').innerHTML=nextTask?`<div style="font-size:12px;color:var(--muted)">المهمة القادمة في جدولك (${nextTask.date} · ${nextTask.period})</div><h3 style="font:600 16px Readex Pro;margin:8px 0">${nextTask.slot.subject}: ${nextTask.slot.text}</h3><button class="primary-btn" data-goto="plan">افتح الجدول التفاعلي</button>`:'<div class="empty">رائع! أكملت جميع مهام الجدول المحددة 🎉</div>';
- document.querySelectorAll('#nextStep [data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
- renderExamViews();
-}
-function renderSubjects(){let q=(document.getElementById('subjectSearch').value||'').trim();let f=document.getElementById('subjectFilter').value;let list=subjects.filter(s=>s.name.includes(q)).filter(s=>{let d=s.units.filter((u,i)=>status(s.id,i)==='done').length;if(f==='done')return d===s.units.length;if(f==='todo')return d===0&&s.units.every((u,i)=>status(s.id,i)==='todo');if(f==='review')return s.units.some((u,i)=>status(s.id,i)==='review');return true});document.getElementById('subjectCards').innerHTML=list.map(s=>{let d=s.units.filter((u,i)=>status(s.id,i)==='done').length,p=Math.round(d/s.units.length*100);return `<div class="card subject-card" data-open="${s.id}"><div class="subject-card-top"><div class="subject-icon" style="background:${s.color}">${s.icon}</div><span class="small muted">${s.units.length} وحدات · ${s.maxGrade} درجة</span></div><h3>${s.name}</h3><p>تابع الدروس والمراجعة والإنجاز</p><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><div class="subject-card-foot"><span>${d} مكتملة</span><b>${p}%</b></div></div>`}).join('')||'<div class="empty">لا توجد نتائج مطابقة.</div>';document.querySelectorAll('#subjectCards [data-open]').forEach(el=>el.onclick=()=>openSubject(el.dataset.open))}
-document.getElementById('subjectSearch').addEventListener('input',renderSubjects);document.getElementById('subjectFilter').addEventListener('change',renderSubjects);
-let currentSubject=null;
-function openSubject(id){currentSubject=subjects.find(s=>s.id===id);if(!currentSubject)return;document.getElementById('detailIcon').textContent=currentSubject.icon;document.getElementById('detailIcon').style.background=currentSubject.color;document.getElementById('detailTitle').textContent=currentSubject.name;document.getElementById('detailSub').textContent=currentSubject.units.length+' وحدات دراسية';renderDetail();go('subject-detail')}
-function renderDetail(){let s=currentSubject;if(!s)return;let done=0,review=0;document.getElementById('unitList').innerHTML=s.units.map((u,i)=>{let st=status(s.id,i);if(st==='done')done++;if(st==='review')review++;return `<div class="unit"><div><h3>${u[0]}</h3><small>الدرجة المخصصة: ${u[1]} درجة</small></div><div class="unit-actions"><span class="unit-weight">${Math.round(u[1]/s.units.reduce((a,x)=>a+x[1],0)*100)}%</span><select class="status-select" data-status="${i}"><option value="todo" ${st==='todo'?'selected':''}>لم تبدأ</option><option value="review" ${st==='review'?'selected':''}>قيد المراجعة</option><option value="done" ${st==='done'?'selected':''}>مكتملة</option></select><button class="check-btn" data-complete="${i}">✓ تم</button></div></div>`}).join('');document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{state.units[unitKey(s.id,el.dataset.status)]=el.value;addActivity(`${s.name} — ${s.units[Number(el.dataset.status)][0]}: ${el.options[el.selectedIndex].text}`);save();renderAll();renderDetail()});document.querySelectorAll('[data-complete]').forEach(el=>el.onclick=()=>{let i=Number(el.dataset.complete);state.units[unitKey(s.id,i)]='done';addActivity(`أكملت ${s.name} — ${s.units[i][0]}`);save();renderAll();renderDetail();toast('أحسنت! تم تحديث تقدمك')});document.getElementById('detailPct').textContent=Math.round(done/s.units.length*100)+'%';document.getElementById('detailDone').textContent=done;document.getElementById('detailTotal').textContent=s.units.length;document.getElementById('detailFullMark').textContent=s.maxGrade+' درجة';document.getElementById('detailTime').textContent=fmtTime(state.studySeconds[s.id]||0)}
-document.getElementById('backSubjects').onclick=()=>go('subjects');document.getElementById('detailStudy').onclick=()=>{document.getElementById('timerSubject').value=currentSubject.id;unitOptions(document.getElementById('timerSubject'),document.getElementById('timerUnit'));go('timer')};
+            return `
+                <div onclick="toggleTask('${slot.id}')" 
+                     class="group cursor-pointer p-2.5 rounded-xl border transition-all select-none flex items-start gap-2.5 ${
+                        isDone 
+                        ? 'bg-emerald-50/50 border-emerald-200/70' 
+                        : slot.isExam 
+                            ? 'bg-rose-50/60 border-rose-200 hover:border-rose-400' 
+                            : 'bg-slate-50/60 border-slate-200/70 hover:border-indigo-300 hover:bg-white'
+                     } ${isDimmedBySubject ? 'opacity-35' : ''}">
+                    
+                    <div class="mt-0.5 flex-shrink-0">
+                        <input type="checkbox" ${isDone ? 'checked' : ''} 
+                               onclick="event.stopPropagation(); toggleTask('${slot.id}')"
+                               class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600">
+                    </div>
 
-function renderGrades(){
- let box=document.getElementById('gradeInputs');
- box.innerHTML=subjects.map(s=>`<div class="grade-input"><div><label>${s.icon} ${s.name}</label><small>الدرجة من ${s.maxGrade}</small></div><input type="number" min="0" max="${s.maxGrade}" step=".5" value="${state.grades[s.id]??''}" placeholder="—" data-grade="${s.id}"></div>`).join('');
- document.querySelectorAll('[data-grade]').forEach(inp=>inp.oninput=()=>{
-  let s=subjects.find(x=>x.id===inp.dataset.grade);
-  let maxG=s?s.maxGrade:70;
-  let v=inp.value===''?null:Math.max(0,Math.min(maxG,Number(inp.value)));
-  if(v===null)delete state.grades[inp.dataset.grade];else state.grades[inp.dataset.grade]=v;
-  save();updateGradeSummary();
- });
- updateGradeSummary();
-}
-function updateGradeSummary(){
- let entered=subjects.filter(s=>state.grades[s.id]!==undefined);
- let avgPct=entered.length?(entered.reduce((a,s)=>a+(Number(state.grades[s.id])/s.maxGrade*100),0)/entered.length):null;
- document.getElementById('gradeAverage').textContent=avgPct===null?'—':avgPct.toFixed(1)+'%';
- document.getElementById('gradeSummary').innerHTML=entered.map(s=>`<div class="mini-stat"><span>${s.name}</span><b>${state.grades[s.id]} / ${s.maxGrade}</b></div>`).join('')||'<div class="empty">أدخل درجة مادة لعرض الملخص.</div>';
-}
-function addActivity(text){state.activities.push({text,date:new Date().toLocaleString('ar-OM',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})});state.activities=state.activities.slice(-30)}
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md border ${cfg.badge}">
+                                <span>${cfg.icon}</span>
+                                <span>${slot.subject}</span>
+                            </span>
+                            ${slot.isExam ? '<span class="bg-rose-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded">يوم امتحان</span>' : ''}
+                            ${slot.highWeight ? '<span class="bg-amber-200/90 text-amber-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">أولوية قصوى</span>' : ''}
+                        </div>
+                        <p class="text-xs sm:text-[13px] font-bold text-slate-800 leading-snug ${isDone ? 'task-checked text-slate-500' : ''}">
+                            ${slot.text}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
 
-// Timer مع إمكانية تخصيص مدة التركيز + استراحة 5د + عد تصاعدي
-let mode='pomodoro',customMins=state.customFocusMins||25,remaining=customMins*60,elapsed=0,running=false,lastTick=Date.now(),ticker=null;
-document.getElementById('customFocusMins').value=customMins;
-document.getElementById('customFocusMins').onchange=e=>{
- let val=parseInt(e.target.value,10);
- if(isNaN(val)||val<1)val=1;
- if(val>180)val=180;
- e.target.value=val;
- customMins=val;
- state.customFocusMins=val;
- save();
- if(mode==='pomodoro'&&!running){remaining=customMins*60;updateTimer()}
-};
-function setMode(m){
- if(ticker){clearInterval(ticker);ticker=null}
- mode=m;
- remaining=m==='short'?300:(customMins*60);
- elapsed=0;
- running=false;
- lastTick=Date.now();
- document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
- document.getElementById('customMinsContainer').classList.toggle('hidden',m!=='pomodoro');
- document.getElementById('mainStart').textContent='ابدأ';
- updateTimer();
-}
-function timeText(n){let hrs=Math.floor(n/3600),mm=Math.floor((n%3600)/60),ss=n%60;return hrs>0?`${hrs}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`:`${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`}
-function updateTimer(){
- let text=mode==='countup'?timeText(elapsed):timeText(remaining);
- document.getElementById('mainTimer').textContent=text;
- document.getElementById('dashTimer').textContent=text;
- document.getElementById('timerCaption').textContent=mode==='countup'?'الوقت الفعلي المستغرق (عد تصاعدي)':mode==='short'?'وقت الاستراحة (5 دقائق)':`الوقت المتبقي لجلسة التركيز (${customMins} دقيقة)`;
- document.getElementById('dashTimerCaption').textContent=mode==='short'?'استراحة قصيرة · 5 دقائق':mode==='countup'?'عد تصاعدي':`جلسة تركيز · ${customMins} دقيقة`;
- document.getElementById('mainStart').textContent=running?'إيقاف مؤقت':'ابدأ';
- document.getElementById('dashStart').textContent=running?'إيقاف مؤقت':'ابدأ الجلسة';
-}
-function currentStudyKey(){return document.getElementById('timerSubject').value||subjects[0].id}
-function currentUnitName(){let s=subjects.find(x=>x.id===currentStudyKey())||subjects[0];let i=Number(document.getElementById('timerUnit').value||0);return s.units[i]?.[0]||''}
-function tick(){if(!running)return;let now=Date.now(),diff=Math.max(1,Math.floor((now-lastTick)/1000));lastTick+=diff*1000;if(mode==='countup')elapsed+=diff;else{remaining=Math.max(0,remaining-diff);elapsed+=diff}let sid=currentStudyKey(),uid=unitKey(sid,Number(document.getElementById('timerUnit').value||0));if(mode!=='short'){state.studySeconds[sid]=(state.studySeconds[sid]||0)+diff;state.unitStudySeconds[uid]=(state.unitStudySeconds[uid]||0)+diff;if(diff>=1)save()}updateTimer();renderDashboard();if(currentSubject)renderDetail();if(mode!=='countup'&&remaining===0){running=false;clearInterval(ticker);ticker=null;saveSession();toast(mode==='pomodoro'?`انتهت جلسة التركيز (${customMins} د)! خذ استراحة 5 دقائق.`:'انتهت الاستراحة. يمكنك العودة للمذاكرة.');setMode(mode==='pomodoro'?'short':'pomodoro')}}
-function saveSession(){if(elapsed>0&&mode!=='short'){let s=subjects.find(x=>x.id===currentStudyKey());state.sessions.push({subject:s?.name||'',unit:currentUnitName(),seconds:elapsed,date:new Date().toLocaleString('ar-OM')});state.sessions=state.sessions.slice(-40);addActivity(`ذاكرت ${s?.name||''} — ${currentUnitName()} لمدة ${fmtTime(elapsed)}`);save();renderLog();elapsed=0}}
-function toggleTimer(){if(running){running=false;clearInterval(ticker);ticker=null;if(mode!=='short')saveSession()}else{running=true;lastTick=Date.now();ticker=setInterval(tick,1000)}updateTimer();renderLog()}
-function resetTimer(){if(running){running=false;clearInterval(ticker);ticker=null}remaining=mode==='short'?300:(customMins*60);elapsed=0;updateTimer()}
-document.getElementById('mainStart').onclick=toggleTimer;document.getElementById('dashStart').onclick=toggleTimer;document.getElementById('mainReset').onclick=resetTimer;document.getElementById('dashReset').onclick=resetTimer;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-document.getElementById('dashSubject').onchange=()=>unitOptions(document.getElementById('dashSubject'),document.getElementById('dashUnit'));
-document.getElementById('timerSubject').onchange=()=>unitOptions(document.getElementById('timerSubject'),document.getElementById('timerUnit'));
+        // رسم الجدول
+        function renderTable() {
+            const tbody = document.getElementById('schedule-body');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = '';
 
-function renderLog(){let logs=state.sessions.slice(-8).reverse();document.getElementById('studyLog').innerHTML=logs.length?logs.map(x=>`<div class="mini-stat"><span>${x.subject}<small style="display:block">${x.unit} · ${x.date}</small></span><b>${fmtTime(x.seconds)}</b></div>`).join(''):'<div class="empty">لم تسجل جلسات بعد.</div>';document.getElementById('logTotal').textContent=fmtTime(totalSeconds())}
-function renderResources(){unitOptions(document.getElementById('resourceSubject'),document.getElementById('resourceUnit'))}
-function renderAll(){renderDashboard();renderInteractivePlan();renderSubjects();renderExams();renderLog();if(currentSubject&&document.getElementById('page-subject-detail').classList.contains('active'))renderDetail()}
-document.getElementById('saveProfile').onclick=()=>{state.profile.name=document.getElementById('nameInput').value.trim()||'طالب الصف الثاني عشر';state.profile.goal=document.getElementById('goalInput').value.trim();save();updateProfile();toast('تم حفظ الملف الشخصي')};
-function updateProfile(){document.getElementById('profileName').textContent=state.profile.name;document.getElementById('avatarLetter').textContent=(state.profile.name||'ط').charAt(0);document.getElementById('nameInput').value=state.profile.name;document.getElementById('goalInput').value=state.profile.goal||'';document.getElementById('greeting').textContent=state.profile.goal||'مساحة هادئة للإنجاز خطوة بخطوة'}
-document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='masari-backup.json';a.click();URL.revokeObjectURL(url);toast('تم تجهيز النسخة الاحتياطية')};
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());state={...defaults,...obj,profile:{...defaults.profile,...(obj.profile||{})},planTasks:{...(obj.planTasks||{})},exams:{...structuredClone(DEFAULT_EXAMS),...(obj.exams||{})}};save();updateProfile();renderAll();toast('تم استيراد البيانات بنجاح')}catch(err){toast('تعذر قراءة ملف النسخة الاحتياطية')}e.target.value=''};
-document.getElementById('resetData').onclick=()=>{if(confirm('هل تريد إعادة ضبط جميع بيانات التقدم والدرجات على هذا الجهاز؟')){state=structuredClone(defaults);hasCelebrated100=false;save();updateProfile();renderAll();toast('تمت إعادة ضبط البيانات')}};
-document.getElementById('welcomeSave').onclick=()=>{let n=document.getElementById('welcomeName').value.trim();if(n)state.profile.name=n;save();updateProfile();document.getElementById('welcomeModal').classList.remove('show')};
-document.getElementById('welcomeSkip').onclick=()=>document.getElementById('welcomeModal').classList.remove('show');
-const themeToggle=document.getElementById('themeToggle');
-function setTheme(theme,persist=true){
- const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';
- themeToggle.innerHTML=dark?'☀️ <span>الوضع النهاري</span>':'🌙 <span>الوضع الليلي</span>';
- themeToggle.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
- themeToggle.title=dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#0d1420':'#101c2c';
- if(persist){try{localStorage.setItem('masari_theme',dark?'dark':'light')}catch(e){}}
-}
-let savedTheme='light';try{savedTheme=localStorage.getItem('masari_theme')||'light'}catch(e){}
-setTheme(savedTheme,false);themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-function init(){updateProfile();renderAll();renderGrades();renderResources();updateTimer();renderLog();if(!localStorage.getItem('masari_seen')){document.getElementById('welcomeModal').classList.add('show');localStorage.setItem('masari_seen','1')}}
-init();
-</script>
-</body></html>
+            let visibleRows = 0;
+
+            SCHEDULE_DATA.forEach(row => {
+                // فلتر المرحلة
+                if (currentPhase === 'study' && row.phase !== 'study') return;
+                if (currentPhase === 'exams' && row.phase !== 'exams') return;
+
+                const s1Done = !!completedTasks[row.slot1.id];
+                const s2Done = !!completedTasks[row.slot2.id];
+
+                // فلتر المهام المتبقية
+                if (currentPhase === 'pending' && s1Done && s2Done) return;
+
+                // فلتر المادة
+                if (currentSubject !== 'all' && row.slot1.subject !== currentSubject && row.slot2.subject !== currentSubject) {
+                    return;
+                }
+
+                visibleRows++;
+                const rowComplete = s1Done && s2Done;
+                const rowPartial = (s1Done || s2Done) && !rowComplete;
+
+                const tr = document.createElement('tr');
+                tr.className = `transition-colors ${rowComplete ? 'bg-emerald-50/20' : 'hover:bg-slate-50/70'}`;
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 align-top">
+                        <div class="font-extrabold text-slate-900 text-xs sm:text-sm whitespace-nowrap">${row.date}</div>
+                        <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${row.day}</div>
+                        ${row.phase === 'exams' ? '<span class="inline-block mt-1 text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">فترة الامتحانات</span>' : ''}
+                    </td>
+                    <td class="py-2.5 px-3 align-top">
+                        ${renderSlotCell(row.slot1)}
+                    </td>
+                    <td class="py-2.5 px-3 align-top">
+                        ${renderSlotCell(row.slot2)}
+                    </td>
+                    <td class="py-3 px-4 align-middle text-center">
+                        ${rowComplete 
+                            ? '<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">✓ مكتمل</span>' 
+                            : rowPartial 
+                                ? '<span class="inline-flex items-center bg-amber-100 text-amber-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">1 / 2</span>'
+                                : '<span class="inline-flex items-center bg-slate-100 text-slate-500 text-[11px] font-bold px-2.5 py-1 rounded-full">0 / 2</span>'
+                        }
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (visibleRows === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // تحديث الفلاتر
+        function setPhaseFilter(phase) {
+            currentPhase = phase;
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                if (btn.dataset.phase === phase) {
+                    btn.className = 'phase-btn active bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition';
+                } else {
+                    btn.className = 'phase-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition';
+                }
+            });
+            renderTable();
+        }
+
+        function setSubjectFilter(sub) {
+            currentSubject = sub;
+            renderAll();
+        }
+
+        function renderAll() {
+            updateStats();
+            renderTable();
+        }
+
+        // إدارة نافذة التصفير
+        function confirmReset() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function executeReset() {
+            completedTasks = {};
+            saveProgress();
+            closeResetModal();
+            renderAll();
+            showToast("تم تصفير جميع المهام");
+        }
+
+        // منطق المؤقت المتعدد الأوضاع (تركيز مخصص / استراحة 5د / عد تصاعدي)
+        let timerMode = 'focus'; // 'focus' | 'break' | 'stopwatch'
+        let customFocusMinutes = 25;
+        let timerSeconds = customFocusMinutes * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(timerSeconds / 3600);
+            const mins = Math.floor((timerSeconds % 3600) / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            const display = document.getElementById('timer-display');
+            display.textContent = hrs > 0 ? `${hrs}:${mins}:${secs}` : `${mins}:${secs}`;
+        }
+
+        function setTimerMode(mode) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerMode = mode;
+
+            // تحديث مظهر أزرار الوضع
+            const modes = ['focus', 'break', 'stopwatch'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (m === mode) {
+                    btn.className = 'timer-mode-btn bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition shadow-xs';
+                } else {
+                    btn.className = 'timer-mode-btn text-indigo-200 hover:text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition';
+                }
+            });
+
+            // إظهار أو إخفاء حقل تخصيص الدقائق
+            const customWrapper = document.getElementById('custom-mins-wrapper');
+            const display = document.getElementById('timer-display');
+
+            if (mode === 'focus') {
+                customWrapper.classList.remove('hidden');
+                display.className = 'text-xl font-extrabold font-mono tracking-wider text-amber-300';
+                timerSeconds = customFocusMinutes * 60;
+            } else if (mode === 'break') {
+                customWrapper.classList.add('hidden');
+                display.className = 'text-xl font-extrabold font-mono tracking-wider text-emerald-300';
+                timerSeconds = 5 * 60;
+            } else if (mode === 'stopwatch') {
+                customWrapper.classList.add('hidden');
+                display.className = 'text-xl font-extrabold font-mono tracking-wider text-sky-300';
+                timerSeconds = 0;
+            }
+
+            const toggleBtn = document.getElementById('timer-toggle');
+            toggleBtn.textContent = 'ابدأ';
+            toggleBtn.classList.remove('bg-amber-500');
+            toggleBtn.classList.add('bg-emerald-500');
+            updateTimerDisplay();
+        }
+
+        function applyCustomFocus() {
+            const input = document.getElementById('custom-focus-input');
+            let val = parseInt(input.value, 10);
+            if (isNaN(val) || val < 1) val = 1;
+            if (val > 180) val = 180;
+            input.value = val;
+            customFocusMinutes = val;
+
+            if (timerMode === 'focus' && !isTimerRunning) {
+                timerSeconds = customFocusMinutes * 60;
+                updateTimerDisplay();
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.textContent = 'استئناف';
+                btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+            } else {
+                isTimerRunning = true;
+                btn.textContent = 'إيقاف';
+                btn.classList.replace('bg-emerald-500', 'bg-amber-500');
+
+                timerInterval = setInterval(() => {
+                    if (timerMode === 'stopwatch') {
+                        timerSeconds++;
+                        updateTimerDisplay();
+                    } else {
+                        if (timerSeconds > 0) {
+                            timerSeconds--;
+                            updateTimerDisplay();
+                        } else {
+                            clearInterval(timerInterval);
+                            isTimerRunning = false;
+                            btn.textContent = 'ابدأ';
+                            btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+                            if (timerMode === 'focus') {
+                                showToast(`انتهت جلسة التركيز (${customFocusMinutes} دقيقة)! خذ استراحة 5 دقائق.`);
+                                setTimerMode('break');
+                            } else {
+                                showToast("انتهت الاستراحة! مستعد لجلسة تركيز جديدة؟");
+                                setTimerMode('focus');
+                            }
+                        }
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            setTimerMode(timerMode);
+        }
+
+        // التشغيل الأولي
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
