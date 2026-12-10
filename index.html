@@ -75,30 +75,310 @@ main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:1
 .confetti-piece{position:fixed;top:-20px;z-index:70;pointer-events:none;animation:confettiFall linear forwards}
 .celebration-card{animation:popIn .55s cubic-bezier(.22,1,.36,1) forwards;text-align:center;background:linear-gradient(180deg,#fff,#eef9f4 60%,#fff9eb)}
 .trophy-bounce{display:inline-block;font-size:56px;animation:trophyBounce 1.8s ease-in-out infinite}
+
+/* القائمة الجانبية القابلة للطي */
+.app{grid-template-columns:255px minmax(0,1fr);transition:grid-template-columns .28s ease}
+.sidebar{transition:width .28s ease,padding .28s ease,transform .3s ease}
+.brand{position:relative;padding-left:2px;padding-right:2px;min-height:48px}
+.brand-copy{min-width:0;overflow:hidden;white-space:nowrap;transition:opacity .18s ease,width .25s ease}
+.sidebar-collapse-btn{margin-right:auto;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#ffffff12;color:#eaf0f6;font-size:18px;transition:background .2s,transform .2s}
+.sidebar-collapse-btn:hover{background:#ffffff22;transform:scale(1.04)}
+.sidebar-backdrop{display:none}
+.app.sidebar-collapsed{grid-template-columns:78px minmax(0,1fr)}
+.app.sidebar-collapsed .sidebar{padding:22px 10px}
+.app.sidebar-collapsed .brand{justify-content:center;padding-bottom:50px}
+.app.sidebar-collapsed .brand-copy,
+.app.sidebar-collapsed .nav-label,
+.app.sidebar-collapsed .nav button .nav-text,
+.app.sidebar-collapsed .notebook-link .link-text,
+.app.sidebar-collapsed .profile-copy{display:none}
+.app.sidebar-collapsed .brand-mark{flex:0 0 43px}
+.app.sidebar-collapsed .sidebar-collapse-btn{position:absolute;top:54px;left:50%;transform:translateX(-50%);margin:0}
+.app.sidebar-collapsed .nav button{justify-content:center;padding:13px 7px;min-height:46px}
+.app.sidebar-collapsed .nav button .ico{width:auto;font-size:19px}
+.app.sidebar-collapsed .notebook-link{justify-content:center;padding:12px 5px}
+.app.sidebar-collapsed .notebook-link .ico{width:auto}
+.app.sidebar-collapsed .profile-mini{justify-content:center;padding:9px 4px}
+.app.sidebar-collapsed .sidebar-collapse-btn:hover{transform:translateX(-50%) scale(1.04)}
+.topbar-toggle{display:inline-grid;place-items:center;width:42px;height:42px;flex:0 0 42px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:19px;transition:.2s}
+.topbar-toggle:hover{border-color:#b8d7cc;background:#f7fbf9}
+@media(max-width:780px){
+ .app,.app.sidebar-collapsed{display:block}
+ .sidebar{width:255px;padding:22px 18px;right:-270px;left:auto;z-index:35}
+ .sidebar.open{right:0}
+ .app.sidebar-collapsed .sidebar{width:255px;padding:22px 18px}
+ .app.sidebar-collapsed .brand{justify-content:flex-start;padding-bottom:28px}
+ .app.sidebar-collapsed .brand-copy,.app.sidebar-collapsed .nav-label,
+ .app.sidebar-collapsed .nav button .nav-text,.app.sidebar-collapsed .notebook-link .link-text,
+ .app.sidebar-collapsed .profile-copy{display:initial}
+ .app.sidebar-collapsed .sidebar-collapse-btn{position:static;transform:none;margin-right:auto}
+ .app.sidebar-collapsed .nav button{justify-content:flex-start;padding:12px 13px}
+ .app.sidebar-collapsed .notebook-link{justify-content:flex-start;padding:12px 13px}
+ .app.sidebar-collapsed .profile-mini{justify-content:flex-start;padding:13px}
+ .sidebar-backdrop.show{display:block;position:fixed;inset:0;background:#07132199;backdrop-filter:blur(2px);z-index:34;opacity:1}
+ .topbar-toggle{display:none}
+}
+@media(min-width:781px){.mobile-menu{display:inline-grid;place-items:center;width:42px;height:42px;flex:0 0 42px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:19px}}
+@media(prefers-reduced-motion:reduce){.app,.sidebar,.brand-copy,.sidebar-collapse-btn,.topbar-toggle{transition:none!important}}
+
+
+/* الوضع الليلي */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1420;--surface:#151f2d;--surface2:#1b2939;--ink:#e7edf5;--muted:#9aa9ba;--line:#2a394b;--nav:#091321;--nav2:#13243a;--accent:#70b9a2;--accent2:#1c3a35;--gold:#e2b75e;--red:#e17d7d;--blue:#87a8ed;--shadow:0 12px 35px rgba(0,0,0,.22)}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .exam-item,
+:root[data-theme="dark"] .exam-item input,
+:root[data-theme="dark"] .exam-item select,
+:root[data-theme="dark"] .date-pill,
+:root[data-theme="dark"] .save-state,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .mobile-menu,
+:root[data-theme="dark"] .topbar-toggle,
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] .filter,
+:root[data-theme="dark"] .back-btn,
+:root[data-theme="dark"] .detail-head .back-btn,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .mobile-nav{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background-color:var(--surface2);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] select option{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .exam-hero{background:linear-gradient(120deg,#172c2b,#1b2b35);border-color:#2d5148}
+:root[data-theme="dark"] .subject-row{border-color:var(--line)}
+:root[data-theme="dark"] .subject-row:hover{border-color:#477d6c}
+:root[data-theme="dark"] .plan-day,
+:root[data-theme="dark"] .mini-stat,
+:root[data-theme="dark"] .resource-item,
+:root[data-theme="dark"] .grade-row{border-color:var(--line)}
+:root[data-theme="dark"] .plan-task{border-color:var(--line)}
+:root[data-theme="dark"] .progress-track{background:#293747}
+:root[data-theme="dark"] .timeline-dot{box-shadow:0 0 0 4px #263545}
+:root[data-theme="dark"] .mobile-nav{border-top-color:var(--line)}
+:root[data-theme="dark"] .topbar-toggle:hover,
+:root[data-theme="dark"] .theme-toggle:hover{background:#223346}
+:root[data-theme="dark"] .ai-banner{border-color:#344657}
+:root[data-theme="dark"] .welcome-modal,
+:root[data-theme="dark"] .modal{background:#0d1420cc}
+:root[data-theme="dark"] .stat-icon{filter:brightness(.82)}
+@media(max-width:650px){.theme-toggle{padding:8px 10px}.theme-toggle span{display:none}.top-actions{gap:6px}}
+
+
+
+/* تغطية الوضع الليلي لجميع أقسام المنصة */
+:root[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #141e2c;
+  --surface2: #1b2939;
+  --ink: #e8eef6;
+  --muted: #a0aec0;
+  --line: #2b3a4d;
+  --accent: #79c3aa;
+  --accent2: #203d37;
+  --shadow: 0 14px 38px rgba(0,0,0,.28);
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app,
+:root[data-theme="dark"] main { background: var(--bg); color: var(--ink); }
+
+:root[data-theme="dark"] .date-pill,
+:root[data-theme="dark"] .save-state,
+:root[data-theme="dark"] .mobile-menu,
+:root[data-theme="dark"] .topbar-toggle,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] .filter,
+:root[data-theme="dark"] .back-btn,
+:root[data-theme="dark"] .status-select,
+:root[data-theme="dark"] .grade-input input,
+:root[data-theme="dark"] .custom-mins-box input,
+:root[data-theme="dark"] .schedule-table-wrap,
+:root[data-theme="dark"] .official-table-wrap,
+:root[data-theme="dark"] .unit,
+:root[data-theme="dark"] .plan-day,
+:root[data-theme="dark"] .plan-sub-card,
+:root[data-theme="dark"] .slot-card,
+:root[data-theme="dark"] .resource-item,
+:root[data-theme="dark"] .grade-row,
+:root[data-theme="dark"] .mini-stat,
+:root[data-theme="dark"] .exam-item,
+:root[data-theme="dark"] .exam-item input,
+:root[data-theme="dark"] .exam-item select,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .focus-select select,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .modal-card {
+  background-color: var(--surface) !important;
+  color: var(--ink);
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: var(--surface2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: #8292a6; }
+:root[data-theme="dark"] select option { background: var(--surface); color: var(--ink); }
+
+:root[data-theme="dark"] .exam-hero {
+  background: linear-gradient(120deg,#172d2b,#1a2938) !important;
+  border-color: #315348 !important;
+}
+:root[data-theme="dark"] .subject-row,
+:root[data-theme="dark"] .subject-row:hover,
+:root[data-theme="dark"] .subject-card:hover,
+:root[data-theme="dark"] .plan-sub-card:hover,
+:root[data-theme="dark"] .slot-card:hover {
+  background-color: #192738;
+  border-color: #456b60 !important;
+}
+:root[data-theme="dark"] .plan-sub-card.selected,
+:root[data-theme="dark"] .slot-card.done {
+  background: #1b3932 !important;
+  border-color: #477e6c !important;
+}
+:root[data-theme="dark"] .slot-card.exam {
+  background: #3b252b !important;
+  border-color: #70414a !important;
+}
+:root[data-theme="dark"] .slot-badge {
+  background: #29394b;
+  color: #dce7f2;
+}
+:root[data-theme="dark"] .slot-tag-priority {
+  background: #49391c;
+  color: #f2ce7d;
+}
+:root[data-theme="dark"] .custom-mins-box,
+:root[data-theme="dark"] .mode-btn,
+:root[data-theme="dark"] .timer-center .timer-controls .ghost-btn,
+:root[data-theme="dark"] .secondary-btn {
+  background: #263447 !important;
+  color: #dce6f1 !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .mode-btn.active {
+  background: #203d37 !important;
+  color: #9de0c7 !important;
+}
+:root[data-theme="dark"] .grade-total {
+  background: linear-gradient(135deg,#1b3933,#1c2936) !important;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .grade-total strong,
+:root[data-theme="dark"] .exam-hero .count { color: #8ed2b9; }
+:root[data-theme="dark"] .notice {
+  background: #382f20 !important;
+  border-color: #65502c !important;
+  color: #ead39b !important;
+}
+:root[data-theme="dark"] .official-table th,
+:root[data-theme="dark"] .schedule-table th {
+  background: #223247 !important;
+  color: #e3ebf4 !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .official-table td,
+:root[data-theme="dark"] .schedule-table td {
+  border-color: var(--line) !important;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .official-table tbody tr:nth-child(even):not(.official-break) {
+  background: #172333 !important;
+}
+:root[data-theme="dark"] .official-break td {
+  background: #263447 !important;
+  color: #cbd6e3 !important;
+}
+:root[data-theme="dark"] .schedule-table-wrap { background: var(--surface) !important; }
+:root[data-theme="dark"] .schedule-table td { background-color: transparent; }
+:root[data-theme="dark"] .resource-icon {
+  background: #3b3027 !important;
+}
+:root[data-theme="dark"] .ai-banner {
+  background: linear-gradient(115deg,#1a302f,#29263b) !important;
+  border-color: #354b4d !important;
+}
+:root[data-theme="dark"] .ai-banner-icon {
+  background: #254139 !important;
+  color: #a4dfc9;
+}
+:root[data-theme="dark"] .celebration-card {
+  background: linear-gradient(180deg,#182a2b,#1c3931 60%,#3a3322) !important;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .modal-backdrop,
+:root[data-theme="dark"] .welcome-modal { background: rgba(3,8,15,.82) !important; }
+:root[data-theme="dark"] .modal { background: #141e2c !important; }
+:root[data-theme="dark"] .modal .field input { background: var(--surface2) !important; }
+:root[data-theme="dark"] .timeline-dot { box-shadow: 0 0 0 4px #29394a; }
+:root[data-theme="dark"] .progress-track { background: #2a394b; }
+:root[data-theme="dark"] .plan-task,
+:root[data-theme="dark"] .grade-input,
+:root[data-theme="dark"] .official-pdf { border-color: var(--line) !important; }
+:root[data-theme="dark"] .official-pdf iframe { background: #fff; }
+:root[data-theme="dark"] .timer-center .focus-select select {
+  background: var(--surface2) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .focus-select option { background: var(--surface); color: var(--ink); }
+:root[data-theme="dark"] .stat-icon,
+:root[data-theme="dark"] .subject-icon,
+:root[data-theme="dark"] .avatar { filter: brightness(.78) saturate(.85); }
+:root[data-theme="dark"] .sidebar {
+  background: linear-gradient(165deg,#080f1b,#101f31 75%,#173044);
+}
+:root[data-theme="dark"] .mobile-nav {
+  background: #111b29 !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="dark"] .mobile-nav button { color: #a0aec0; }
+:root[data-theme="dark"] .mobile-nav button.active { color: #8ed2b9; }
+:root[data-theme="dark"] .toast { background: #26394b; color: #f1f5f9; }
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] .file-hint { color: var(--muted); }
+:root[data-theme="dark"] .link-btn,
+:root[data-theme="dark"] .resource-card a,
+:root[data-theme="dark"] .official-pdf summary { color: #8ed2b9; }
+:root[data-theme="dark"] .topbar-toggle:hover,
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .mobile-menu:hover { background: #26394b !important; }
+:root[data-theme="dark"] ::selection { background: #356b5b; color: white; }
+
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">م</div><div><strong>مَساري</strong><small>رفيق استعدادك للاختبارات</small></div></div>
+<aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+ <div class="brand"><div class="brand-mark">م</div><div class="brand-copy"><strong>مَساري</strong><small>رفيق استعدادك للاختبارات</small></div><button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="طي القائمة الجانبية" title="طي القائمة الجانبية">☰</button></div>
  <div class="nav-label">مساحة الدراسة</div>
  <nav class="nav">
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
-  <button data-page="plan"><span class="ico">📅</span>جدول المذاكرة التفاعلي</button>
-  <button data-page="subjects"><span class="ico">▦</span>المواد والوحدات</button>
-  <button data-page="grades"><span class="ico">◈</span>توزيع الدرجات</button>
-  <button data-page="timer"><span class="ico">◷</span>المؤقت والتركيز</button>
-  <button data-page="resources"><span class="ico">▤</span>الملخصات والاختبارات</button>
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="nav-text">الرئيسية</span></button>
+  <button data-page="plan"><span class="ico">📅</span><span class="nav-text">جدول المذاكرة التفاعلي</span></button>
+  <button data-page="subjects"><span class="ico">▦</span><span class="nav-text">المواد والوحدات</span></button>
+  <button data-page="grades"><span class="ico">◈</span><span class="nav-text">توزيع الدرجات</span></button>
+  <button data-page="timer"><span class="ico">◷</span><span class="nav-text">المؤقت والتركيز</span></button>
+  <button data-page="resources"><span class="ico">▤</span><span class="nav-text">الملخصات والاختبارات</span></button>
  </nav>
- <a class="notebook-link" href="https://notebook.google.com/notebook/5c3039ec-adb2-4f93-9f7c-5dff34952e47" target="_blank" rel="noopener noreferrer"><span class="ico">✦</span>المساعد الدراسي الذكي ↗</a>
+ <a class="notebook-link" href="https://notebook.google.com/notebook/5c3039ec-adb2-4f93-9f7c-5dff34952e47" target="_blank" rel="noopener noreferrer"><span class="ico">✦</span><span class="link-text">المساعد الدراسي الذكي ↗</span></a>
  <div class="nav-label">الحساب</div>
- <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>الإعدادات والبيانات</button></nav>
- <div class="side-bottom"><div class="profile-mini"><div class="avatar" id="avatarLetter">ط</div><div><b id="profileName">طالب الصف الثاني عشر</b><small>الفصل الدراسي الأول</small></div></div></div>
+ <nav class="nav"><button data-page="settings"><span class="ico">⚙</span><span class="nav-text">الإعدادات والبيانات</span></button></nav>
+ <div class="side-bottom"><div class="profile-mini"><div class="avatar" id="avatarLetter">ط</div><div class="profile-copy"><b id="profileName">طالب الصف الثاني عشر</b><small>الفصل الدراسي الأول</small></div></div></div>
 </aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 <main>
  <header class="topbar">
-  <div style="display:flex;align-items:center;gap:11px"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow" id="greeting">مساحة هادئة للإنجاز خطوة بخطوة</div><h1 id="pageTitle">مرحبًا بك، لنبدأ يومًا مثمرًا</h1></div></div>
-  <div class="top-actions"><div class="save-state"><i class="dot"></i><span id="saveLabel">الحفظ التلقائي مفعّل</span></div><div class="date-pill" id="todayDate"></div></div>
+  <div style="display:flex;align-items:center;gap:11px"><button class="topbar-toggle" id="desktopToggleBtn" type="button" aria-label="طي أو توسيع القائمة الجانبية" title="طي أو توسيع القائمة (Alt+M)">☰</button><button class="mobile-menu" id="menuBtn" type="button" aria-label="فتح القائمة الجانبية" aria-expanded="false" title="القائمة الجانبية">☰</button><div><div class="eyebrow" id="greeting">مساحة هادئة للإنجاز خطوة بخطوة</div><h1 id="pageTitle">مرحبًا بك، لنبدأ يومًا مثمرًا</h1></div></div>
+  <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الليلي" title="تفعيل الوضع الليلي">🌙 <span>الوضع الليلي</span></button><div class="save-state"><i class="dot"></i><span id="saveLabel">الحفظ التلقائي مفعّل</span></div><div class="date-pill" id="todayDate"></div></div>
  </header>
 
  <section class="page active" id="page-dashboard">
@@ -279,7 +559,7 @@ main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:1
  </section>
 </main>
 </div>
-<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>⌂</span>الرئيسية</button><button data-page="plan"><span>📅</span>الجدول</button><button data-page="subjects"><span>▦</span>المواد</button><button data-page="timer"><span>◷</span>المؤقت</button><button data-page="grades"><span>◈</span>الدرجات</button></nav>
+<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>⌂</span><span class="nav-text">الرئيسية</span></button><button data-page="plan"><span>📅</span>الجدول</button><button data-page="subjects"><span>▦</span>المواد</button><button data-page="timer"><span>◷</span>المؤقت</button><button data-page="grades"><span>◈</span>الدرجات</button></nav>
 <div class="modal-backdrop" id="welcomeModal"><div class="modal"><h2>أهلًا بك في مَساري ✨</h2><p>ابدأ بتنظيم مراجعتك، وتابع تقدمك في مواد الصف الثاني عشر خطوة بخطوة مع الجدول التفاعلي المدمج.</p><div class="field"><label>ما الاسم الذي تود ظهوره؟</label><input id="welcomeName" placeholder="اسم الطالب"></div><div class="modal-actions"><button class="primary-btn" id="welcomeSave">ابدأ رحلتك</button><button class="secondary-btn" id="welcomeSkip">لاحقًا</button></div></div></div>
 
 <!-- حاوية القصاصات ونافذة الاحتفال عند 100% -->
@@ -380,10 +660,56 @@ function fmtTime(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);retur
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 
 const pageTitles={dashboard:'مرحبًا بك، لنبدأ يومًا مثمرًا',plan:'جدول المذاكرة والامتحانات التفاعلي',subjects:'المواد والوحدات الدراسية',grades:'متابعة الدرجات',timer:'وقت التركيز يبدأ الآن',resources:'مكتبة الملخصات والاختبارات',settings:'إعدادات مساحتك الدراسية','subject-detail':'تفاصيل المادة'};
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('page-'+page);if(el)el.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=pageTitles[page]||pageTitles.dashboard;document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='grades')renderGrades();if(page==='subjects')renderSubjects();if(page==='plan')renderInteractivePlan()}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('page-'+page);if(el)el.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=pageTitles[page]||pageTitles.dashboard;document.getElementById('sidebar').classList.remove('open');if(typeof closeMobileSidebar==='function')closeMobileSidebar();window.scrollTo({top:0,behavior:'smooth'});if(page==='grades')renderGrades();if(page==='subjects')renderSubjects();if(page==='plan')renderInteractivePlan()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.goto)}));
-document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+// حالة القائمة الجانبية: حفظ التفضيل على هذا الجهاز + دعم الهاتف ولوحة المفاتيح
+const appShell=document.querySelector('.app');
+const sidebar=document.getElementById('sidebar');
+const sidebarBackdrop=document.getElementById('sidebarBackdrop');
+const desktopToggleBtn=document.getElementById('desktopToggleBtn');
+const sidebarCollapseBtn=document.getElementById('sidebarCollapseBtn');
+const mobileMenuBtn=document.getElementById('menuBtn');
+function isMobileSidebar(){return window.matchMedia('(max-width:780px)').matches}
+function setCollapsedSidebar(collapsed, persist=true){
+ appShell.classList.toggle('sidebar-collapsed',!!collapsed);
+ const label=collapsed?'توسيع القائمة الجانبية':'طي القائمة الجانبية';
+ sidebarCollapseBtn.setAttribute('aria-label',label);
+ sidebarCollapseBtn.title=label;
+ desktopToggleBtn.setAttribute('aria-label',label);
+ desktopToggleBtn.title=label+' (Alt+M)';
+ if(persist){try{localStorage.setItem('masari_sidebar_collapsed',collapsed?'1':'0')}catch(e){}}
+}
+function openMobileSidebar(){
+ sidebar.classList.add('open');
+ sidebarBackdrop.classList.add('show');
+ mobileMenuBtn.setAttribute('aria-expanded','true');
+ document.body.style.overflow='hidden';
+}
+function closeMobileSidebar(){
+ sidebar.classList.remove('open');
+ sidebarBackdrop.classList.remove('show');
+ mobileMenuBtn.setAttribute('aria-expanded','false');
+ document.body.style.overflow='';
+}
+function toggleSidebar(){
+ if(isMobileSidebar()){
+  if(sidebar.classList.contains('open'))closeMobileSidebar();else openMobileSidebar();
+ }else{
+  setCollapsedSidebar(!appShell.classList.contains('sidebar-collapsed'));
+ }
+}
+try{setCollapsedSidebar(localStorage.getItem('masari_sidebar_collapsed')==='1',false)}catch(e){}
+desktopToggleBtn.onclick=toggleSidebar;
+sidebarCollapseBtn.onclick=toggleSidebar;
+mobileMenuBtn.onclick=toggleSidebar;
+sidebarBackdrop.onclick=closeMobileSidebar;
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&sidebar.classList.contains('open'))closeMobileSidebar();
+ if(e.altKey&&e.key.toLowerCase()==='m'&&!isMobileSidebar()){e.preventDefault();toggleSidebar()}
+});
+window.addEventListener('resize',()=>{if(!isMobileSidebar())closeMobileSidebar()});
+sidebar.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(isMobileSidebar())closeMobileSidebar()}));
 document.getElementById('todayDate').textContent=new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long'});
 
 function subjectOptions(sel){sel.innerHTML=subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
@@ -676,6 +1002,17 @@ document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0]
 document.getElementById('resetData').onclick=()=>{if(confirm('هل تريد إعادة ضبط جميع بيانات التقدم والدرجات على هذا الجهاز؟')){state=structuredClone(defaults);hasCelebrated100=false;save();updateProfile();renderAll();toast('تمت إعادة ضبط البيانات')}};
 document.getElementById('welcomeSave').onclick=()=>{let n=document.getElementById('welcomeName').value.trim();if(n)state.profile.name=n;save();updateProfile();document.getElementById('welcomeModal').classList.remove('show')};
 document.getElementById('welcomeSkip').onclick=()=>document.getElementById('welcomeModal').classList.remove('show');
+const themeToggle=document.getElementById('themeToggle');
+function setTheme(theme,persist=true){
+ const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';
+ themeToggle.innerHTML=dark?'☀️ <span>الوضع النهاري</span>':'🌙 <span>الوضع الليلي</span>';
+ themeToggle.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ themeToggle.title=dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#0d1420':'#101c2c';
+ if(persist){try{localStorage.setItem('masari_theme',dark?'dark':'light')}catch(e){}}
+}
+let savedTheme='light';try{savedTheme=localStorage.getItem('masari_theme')||'light'}catch(e){}
+setTheme(savedTheme,false);themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 function init(){updateProfile();renderAll();renderGrades();renderResources();updateTimer();renderLog();if(!localStorage.getItem('masari_seen')){document.getElementById('welcomeModal').classList.add('show');localStorage.setItem('masari_seen','1')}}
 init();
 </script>
