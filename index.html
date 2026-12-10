@@ -449,7 +449,7 @@ main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:1
    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
     <div>
      <h2>خطة المذاكرة والامتحانات التفاعلية (10 ديسمبر – 18 يناير)</h2>
-     <p>موزعة على الفترة الصباحية والفترة المسائية حسب أوزان الدرجات الرسمية لكل مادة</p>
+     <p>خطة موزعة حسب أولوية المواد، مع جمع وحدات الرياضة المدرسية في فترتين صباحيتين فقط</p>
     </div>
     <button class="ghost-btn" id="resetPlanTasksBtn" style="font-size:12px">تصفير مهام الجدول</button>
    </div>
@@ -469,6 +469,12 @@ main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:1
 
   <div class="notice">
    <strong>قاعدة الأولوية حسب ثقل الدرجات:</strong> الوحدات ذات الوزن الأعلى مميزة بعلامة <strong>أولوية قصوى</strong>: حساب المثلثات (22) والتفاضل (19) في الرياضيات، الوحدة الأولى (22) والرابعة (18) في الكيمياء، الأدب والنصوص والحفظ (20 درجة: 8+8+4) والمطالعة (13) في العربية، الوحدة الأولى (41 درجة) في الدراسات، والتنظيم والإدارة (12 درجة / 40%) في الرياضة المدرسية.
+  </div>
+
+
+  <div class="notice" style="margin-top:12px">
+   <strong>تعديل توزيع الرياضة المدرسية:</strong> مجموعها 30 درجة، لذلك جُمعت وحداتها في صباحين: 11 ديسمبر (الإعداد البدني + مسابقات الميدان = 12 درجة)، و15 ديسمبر (كرة القدم + التنظيم والإدارة = 18 درجة). نُقلت الفيزياء والكيمياء إلى الفترتين المسائيتين المقابلتين حتى لا تُحذف مهامهما.
+   <br><strong>استثمار الفترتين المحررتين:</strong> مساء 21 ديسمبر لدعم الرياضيات المتقدمة، ومساء 26 ديسمبر للاستدراك في الكيمياء أو الفيزياء أو العربية.
   </div>
 
   <div class="plan-sub-grid" id="planSubjectsGrid"></div>
@@ -491,6 +497,7 @@ main{min-width:0;padding:30px clamp(18px,3vw,46px) 50px;max-width:1600px;width:1
      <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option>
      <option value="التربية الإسلامية">التربية الإسلامية</option>
      <option value="الرياضة المدرسية">الرياضة المدرسية</option>
+     <option value="فترة استدراك">فترة الاستدراك</option>
     </select>
    </div>
    <div class="schedule-table-wrap">
@@ -616,26 +623,26 @@ const DEFAULT_EXAMS={
 // بيانات الجدول الدراسي التفاعلي المدمج (الفترة الصباحية والفترة المسائية)
 const PLAN_SUBJECT_ICONS={
  "الرياضيات":"📐","الفيزياء":"⚡","الكيمياء":"⚗️","اللغة الإنجليزية":"🔤",
- "اللغة العربية":"📖","الدراسات الاجتماعية":"🌍","التربية الإسلامية":"☪️","الرياضة المدرسية":"🏅"
+ "اللغة العربية":"📖","الدراسات الاجتماعية":"🌍","التربية الإسلامية":"☪️","الرياضة المدرسية":"🏅","فترة استدراك":"🧩"
 };
 const SCHEDULE_DATA=[
  {id:"d1",phase:"study",date:"10 / 12",day:"الخميس",slot1:{id:"d1_s1",subject:"الفيزياء",text:"الوحدة الأولى (13 درجة / 18%)",highWeight:false,isExam:false},slot2:{id:"d1_s2",subject:"التربية الإسلامية",text:"من الأخطاء الشائعة في التلاوة",highWeight:false,isExam:false}},
- {id:"d2",phase:"study",date:"11 / 12",day:"الجمعة",slot1:{id:"d2_s1",subject:"الفيزياء",text:"الوحدة الثانية (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d2_s2",subject:"الرياضة المدرسية",text:"الإعداد البدني (6 درجات: 3+3) + مسابقات الميدان (6 درجات: 3+3)",highWeight:false,isExam:false}},
+ {id:"d2",phase:"study",date:"11 / 12",day:"الجمعة",slot1:{id:"sports_am_1",subject:"الرياضة المدرسية",text:"الإعداد البدني (6 درجات) + مسابقات الميدان (6 درجات)",highWeight:false,isExam:false},slot2:{id:"d2_physics_moved",subject:"الفيزياء",text:"الوحدة الثانية (13 درجة / 19%)",highWeight:false,isExam:false}},
  {id:"d3",phase:"study",date:"12 / 12",day:"السبت",slot1:{id:"d3_s1",subject:"الكيمياء",text:"الوحدة الأولى (22 درجة / 32%)",highWeight:true,isExam:false},slot2:{id:"d3_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عصر اليعاربة: حضارة وتراث (14 درجة / 21%)",highWeight:false,isExam:false}},
  {id:"d4",phase:"study",date:"13 / 12",day:"الأحد",slot1:{id:"d4_s1",subject:"الرياضيات",text:"القياس الدائري (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d4_s2",subject:"اللغة العربية",text:"المطالعة (13 درجة مقالية)",highWeight:false,isExam:false}},
  {id:"d5",phase:"study",date:"14 / 12",day:"الاثنين",slot1:{id:"d5_s1",subject:"الفيزياء",text:"الوحدة الثالثة (16 درجة / 23%)",highWeight:true,isExam:false},slot2:{id:"d5_s2",subject:"اللغة الإنجليزية",text:"Listening 1 (7 marks) + Listening 2 (8 marks)",highWeight:false,isExam:false}},
- {id:"d6",phase:"study",date:"15 / 12",day:"الثلاثاء",slot1:{id:"d6_s1",subject:"الكيمياء",text:"الوحدة الثانية (17 درجة / 24%)",highWeight:true,isExam:false},slot2:{id:"d6_s2",subject:"الرياضة المدرسية",text:"كرة القدم - تمرينات فنية (6 درجات: 2 موضوعي + 4 مقالي)",highWeight:false,isExam:false}},
+ {id:"d6",phase:"study",date:"15 / 12",day:"الثلاثاء",slot1:{id:"sports_am_2",subject:"الرياضة المدرسية",text:"كرة القدم (6 درجات) + التنظيم والإدارة (12 درجة)",highWeight:true,isExam:false},slot2:{id:"d6_chemistry_moved",subject:"الكيمياء",text:"الوحدة الثانية (17 درجة / 24%)",highWeight:true,isExam:false}},
  {id:"d7",phase:"study",date:"16 / 12",day:"الأربعاء",slot1:{id:"d7_s1",subject:"الرياضيات",text:"مقدمة في النهايات والاتصال (16 درجة / 23%)",highWeight:false,isExam:false},slot2:{id:"d7_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عصر الدولة: قوة وازدهار (13 درجة / 18%)",highWeight:false,isExam:false}},
  {id:"d8",phase:"study",date:"17 / 12",day:"الخميس",slot1:{id:"d8_s1",subject:"الفيزياء",text:"الوحدة الرابعة (12 درجة / 17%)",highWeight:false,isExam:false},slot2:{id:"d8_s2",subject:"التربية الإسلامية",text:"قيمنا",highWeight:true,isExam:false}},
  {id:"d9",phase:"study",date:"18 / 12",day:"الجمعة",slot1:{id:"d9_s1",subject:"الكيمياء",text:"الوحدة الثالثة (13 درجة / 19%)",highWeight:false,isExam:false},slot2:{id:"d9_s2",subject:"اللغة الإنجليزية",text:"Grammar (5 marks) + Vocabulary (5 marks)",highWeight:false,isExam:false}},
  {id:"d10",phase:"study",date:"19 / 12",day:"السبت",slot1:{id:"d10_s1",subject:"الرياضيات",text:"حساب المثلثات (22 درجة / 31%)",highWeight:true,isExam:false},slot2:{id:"d10_s2",subject:"اللغة العربية",text:"الأدب والنصوص: النصان الأدبيان (16 درجة: 8 + 8)",highWeight:true,isExam:false}},
  {id:"d11",phase:"study",date:"20 / 12",day:"الأحد",slot1:{id:"d11_s1",subject:"الفيزياء",text:"الوحدة الخامسة (16 درجة / 23%)",highWeight:true,isExam:false},slot2:{id:"d11_s2",subject:"الدراسات الاجتماعية",text:"عُمان في عهد البوسعيد: الدولة والمجتمع (14 درجة / 21%)",highWeight:false,isExam:false}},
- {id:"d12",phase:"study",date:"21 / 12",day:"الاثنين",slot1:{id:"d12_s1",subject:"الكيمياء",text:"الوحدة الرابعة (18 درجة / 25%)",highWeight:true,isExam:false},slot2:{id:"d12_s2",subject:"الرياضة المدرسية",text:"التنظيم والإدارة (12 درجة / 40%: 4 موضوعي + 8 مقالي)",highWeight:true,isExam:false}},
+ {id:"d12",phase:"study",date:"21 / 12",day:"الاثنين",slot1:{id:"d12_s1",subject:"الكيمياء",text:"الوحدة الرابعة (18 درجة / 25%)",highWeight:true,isExam:false},slot2:{id:"d12_math_support",subject:"الرياضيات",text:"دعم إضافي لحساب المثلثات (22 درجة): تدريب ومسائل وزارية استعدادًا لأول امتحان",highWeight:true,isExam:false}},
  {id:"d13",phase:"study",date:"22 / 12",day:"الثلاثاء",slot1:{id:"d13_s1",subject:"الرياضيات",text:"التفاضل (19 درجة / 27%)",highWeight:true,isExam:false},slot2:{id:"d13_s2",subject:"التربية الإسلامية",text:"عقيدتنا",highWeight:false,isExam:false}},
  {id:"d14",phase:"study",date:"23 / 12",day:"الأربعاء",slot1:{id:"d14_s1",subject:"اللغة الإنجليزية",text:"Reading 1 (7 marks) + Reading 2 (8 marks)",highWeight:false,isExam:false},slot2:{id:"d14_s2",subject:"الدراسات الاجتماعية",text:"البيئة: نعمة علينا (7 درجات) + البيئة العمانية (11 درجة)",highWeight:false,isExam:false}},
  {id:"d15",phase:"study",date:"24 / 12",day:"الخميس",slot1:{id:"d15_s1",subject:"اللغة العربية",text:"سؤال الحفظ (4 درجات) + التطبيقات اللغوية والنحو والبلاغة",highWeight:false,isExam:false},slot2:{id:"d15_s2",subject:"التربية الإسلامية",text:"هويتنا + معاملاتنا",highWeight:true,isExam:false}},
  {id:"d16",phase:"study",date:"25 / 12",day:"الجمعة",slot1:{id:"d16_s1",subject:"اللغة الإنجليزية",text:"Reading 3 (10) + Writing 1 (10) + Writing 2 (10)",highWeight:true,isExam:false},slot2:{id:"d16_s2",subject:"الدراسات الاجتماعية",text:"قضايا بيئية وتحديات عالمية (11 درجة / 15%) + مراجعة",highWeight:false,isExam:false}},
- {id:"d17",phase:"study",date:"26 / 12",day:"السبت",slot1:{id:"d17_s1",subject:"الفيزياء",text:"مراجعة الفيزياء (70 درجة: AO1 24 + AO2 46) والكيمياء (70)",highWeight:false,isExam:false},slot2:{id:"d17_s2",subject:"الرياضة المدرسية",text:"مراجعة شاملة (30 درجة: 12 موضوعي + 18 مقالي)",highWeight:false,isExam:false}},
+ {id:"d17",phase:"study",date:"26 / 12",day:"السبت",slot1:{id:"d17_s1",subject:"الفيزياء",text:"مراجعة الفيزياء (70 درجة: AO1 24 + AO2 46) والكيمياء (70)",highWeight:false,isExam:false},slot2:{id:"d17_catchup",subject:"فترة استدراك",text:"صفِّ درسًا متأخرًا أو نقطة غير واضحة في الكيمياء أو الفيزياء أو اللغة العربية",highWeight:false,isExam:false}},
  {id:"d18",phase:"study",date:"27 / 12",day:"الأحد",slot1:{id:"d18_s1",subject:"الرياضيات",text:"مراجعة القياس الدائري (13) + النهايات والاتصال (16)",highWeight:false,isExam:false},slot2:{id:"d18_s2",subject:"التربية الإسلامية",text:"مراجعة الوحدات الست: من الأخطاء الشائعة في التلاوة، قيمنا، عقيدتنا، هويتنا، معاملاتنا، ومن مدرسة النبوة",highWeight:false,isExam:false}},
  {id:"d19",phase:"exams",date:"28 / 12",day:"الاثنين",slot1:{id:"d19_s1",subject:"الرياضيات",text:"مراجعة (حساب المثلثات 22 + التفاضل 19) وحل أسئلة",highWeight:true,isExam:false},slot2:{id:"d19_s2",subject:"الرياضة المدرسية",text:"مراجعة نهائية (التنظيم والإدارة 12 + بقية الوحدات 18)",highWeight:true,isExam:false}},
  {id:"d20",phase:"exams",date:"29 / 12",day:"الثلاثاء",slot1:{id:"d20_s1",subject:"الرياضة المدرسية",text:"امتحان الرياضة المدرسية (10:30 – 12:30) • 30 درجة",highWeight:false,isExam:true},slot2:{id:"d20_s2",subject:"الرياضيات",text:"مراجعة (القياس الدائري 13 + النهايات والاتصال 16)",highWeight:false,isExam:false}},
@@ -659,6 +666,16 @@ try{
   localStorage.setItem('masari_v1',JSON.stringify(state));
  }
 }catch(e){}
+
+try{
+ const revisedPlanKey='masari_sports_plan_v2';
+ if(!localStorage.getItem(revisedPlanKey)){
+  ['d2_s1','d2_s2','d6_s1','d6_s2','d12_s2','d17_s2'].forEach(k=>delete state.planTasks[k]);
+  localStorage.setItem(revisedPlanKey,'1');
+  localStorage.setItem('masari_v1',JSON.stringify(state));
+ }
+}catch(e){}
+
 function load(){
  try{
   let x=JSON.parse(localStorage.getItem('masari_v1')||'{}');
